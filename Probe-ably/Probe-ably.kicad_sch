@@ -7016,10 +7016,6 @@
 		(uuid "1ea6a2d4-32b0-4b13-9f38-b93839ccadeb")
 	)
 	(no_connect
-		(at 195.58 127)
-		(uuid "29c46f77-65fa-4b3e-a7f5-c5a202eb5186")
-	)
-	(no_connect
 		(at 195.58 132.08)
 		(uuid "1f9a116f-5311-49ad-97cd-1bb4c54e3cb8")
 	)
@@ -11212,9 +11208,9 @@
 		)
 		(uuid "e66cf1fd-d8e2-4dea-8ed5-8a61983a6b4e")
 	)
-	(text "LEDs: power, activity"
+	(text "LEDs: power, activity, user"
 		(exclude_from_sim yes)
-		(at 45.72 45.72 0)
+		(at 45.72 33.02 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -24714,6 +24710,306 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:LED_Small")
+		(at 66.04 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "06f5e26d-a4ab-40a9-9288-b5eb6411df25")
+		(property "Reference" "D3"
+			(at 66.04 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NCD0805R1"
+			(at 66.04 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 66.04 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C84256"
+			(at 66.04 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC" "0805"
+			(at 66.04 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MFR.Part #" "NCD0805R1"
+			(at 66.04 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cd0a5dd1-c9ea-45b7-910b-bd7bbc13b269")
+		)
+		(pin "2"
+			(uuid "83a806c7-0c09-4912-8b74-f4b1fe2b7129")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 81.28 43.18 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c41e4db0-b048-4f8e-9900-3186ab6ad4e2")
+		(property "Reference" "R35"
+			(at 81.28 40.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 81.28 45.72 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 81.28 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C11702"
+			(at 81.28 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC" "0402"
+			(at 81.28 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MFR.Part #" "0402WGF1001TCE"
+			(at 81.28 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "57d38d3c-4a43-4601-89b6-05bea28c3ddc")
+		)
+		(pin "2"
+			(uuid "a7a230c3-c968-49dc-a6d2-de94e3f1760d")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "R35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 86.36 43.18 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ee579519-ac81-48e3-9cbf-e39b1b094aad")
+		(property "Reference" "#PWR100"
+			(at 86.36 43.18 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 90.17 43.18 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 43.18 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 43.18 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6ff0b79e-3542-4cf3-b52e-b73aa44c919a")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "#PWR100")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 63.5 43.18)
+			(xy 60.96 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a345c39-240b-4558-9456-8a3a264ef8a2")
+	)
+	(wire
+		(pts
+			(xy 83.82 43.18)
+			(xy 86.36 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "290a3fff-6d92-47ce-9299-c44cf411e308")
+	)
+	(wire
+		(pts
+			(xy 68.58 43.18)
+			(xy 78.74 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24792bab-bd00-4e21-8b36-1a082be9f67c")
+	)
+	(label "LED_USER"
+		(at 60.96 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f93d483c-4724-41c6-8f0b-af70d65108ad")
+	)
+	(label "LED_USER_A"
+		(at 68.58 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b643b223-92da-41ee-bb86-8c8a0f200b7c")
+	)
+	(wire
+		(pts
+			(xy 195.58 127.00)
+			(xy 198.12 127.00)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf399a45-0a3d-4bb1-88c2-024027bdb901")
+	)
+	(label "LED_USER"
+		(at 198.12 127.00 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "541f9645-c31b-4b59-9412-94d218aa0860")
 	)
 	(sheet_instances
 		(path "/"
