@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Probe-ably")(type "KiCad")(uri "${KIPRJMOD}/Probe-ably.pretty")(options "")(descr ""))
+)
