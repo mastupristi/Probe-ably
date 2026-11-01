@@ -1,10 +1,14 @@
 # KiCad
 *-backups/
+.history/
 fp-info-cache
 ~*.lck
 *.kicad_prl
 _autosave-*
 \#auto_saved_files\#
+*.bak
+*-bak
 
-# Production
-gerber/
+# Autorouter
+*.dsn
+*.ses
