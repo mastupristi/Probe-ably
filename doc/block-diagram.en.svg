@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 975" width="1500" height="975" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title>Probe-ably: block diagram</title><desc>JTAG/SWD probe based on the FT2232H. From the USB-C connector to the 10-pin target connector, with voltage domains, signal paths and control lines.</desc>
+<defs>
+<marker id="a-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="a-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9333ea"/></marker>
+<marker id="a-pwr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+<marker id="a-aux" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+</defs>
+<rect width="1500" height="975" fill="#ffffff"/>
+<text x="30" y="36" font-size="24" text-anchor="start" font-weight="bold" fill="#111827">Probe-ably: block diagram</text>
+<text x="30" y="58" font-size="13" text-anchor="start" font-weight="normal" fill="#4b5563">FT2232H JTAG/SWD probe for OpenOCD, Rev A. It does not power the target: VTref is only a voltage reference.</text>
+<rect x="20" y="72" width="330" height="618" fill="#fef3c7" opacity="0.65"/>
+<text x="185.0" y="90" font-size="13" text-anchor="middle" font-weight="bold" fill="#4b5563">USB: 5 V and D+/D−</text>
+<rect x="350" y="72" width="560" height="618" fill="#dcfce7" opacity="0.65"/>
+<text x="630.0" y="90" font-size="13" text-anchor="middle" font-weight="bold" fill="#4b5563">3.3 V domain (FT2232H side)</text>
+<rect x="910" y="72" width="570" height="618" fill="#dbeafe" opacity="0.65"/>
+<text x="1195.0" y="90" font-size="13" text-anchor="middle" font-weight="bold" fill="#4b5563">Target domain: VTref, 1.65 V to 3.6 V</text>
+<rect x="30" y="190" width="95" height="110" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<text x="77.5" y="210" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">J1</text>
+<text x="77.5" y="228" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">USB-C</text>
+<rect x="220" y="190" width="100" height="110" rx="6" fill="#fff7ed" stroke="#374151" stroke-width="1.6"/>
+<text x="270.0" y="210" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">U1</text>
+<text x="270.0" y="228" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">USBLC6-2SC6</text>
+<text x="270" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">ESD USB</text>
+<polyline points="125,230 220,230" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<polyline points="220,260 125,260" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<polyline points="320,230 390,230" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<polyline points="390,260 320,260" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="172" y="222" font-size="11" text-anchor="middle" font-weight="normal" fill="#1d4ed8">USB_D_CONN±</text>
+<text x="355" y="222" font-size="11" text-anchor="middle" font-weight="normal" fill="#1d4ed8">USB_D±</text>
+<text x="77" y="278" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">CC: 5.1 kΩ</text>
+<text x="225" y="172" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563" font-style='italic'>data passes through U1</text>
+<rect x="205" y="350" width="110" height="70" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<text x="260.0" y="370" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">U3 EEPROM</text>
+<text x="260.0" y="388" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">93LC56B</text>
+<polyline points="315,385 390,385" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a-aux)"/>
+<text x="352" y="377" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">config</text>
+<rect x="205" y="455" width="110" height="70" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<text x="260.0" y="475" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">Y1 crystal</text>
+<text x="260.0" y="493" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">12 MHz</text>
+<polyline points="315,490 390,490" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a-aux)"/>
+<rect x="390" y="105" width="180" height="520" rx="6" fill="#fff" stroke="#374151" stroke-width="1.6"/>
+<text x="480" y="170" font-size="16" text-anchor="middle" font-weight="bold" fill="#111827">U4</text>
+<text x="480" y="190" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">FT2232HL</text>
+<text x="480" y="208" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">channel A: MPSSE</text>
+<text x="480" y="224" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">channel B: UART</text>
+<text x="564" y="119" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">BDBUS1 RX</text>
+<text x="564" y="139" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">ACBUS1</text>
+<text x="564" y="164" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">ADBUS0</text>
+<text x="564" y="246" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">ADBUS2</text>
+<text x="564" y="414" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">ADBUS3</text>
+<text x="564" y="464" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">ADBUS1</text>
+<text x="564" y="529" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">ADBUS7</text>
+<text x="564" y="559" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">ADBUS6</text>
+<text x="564" y="594" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">ADBUS5</text>
+<rect x="870" y="138" width="80" height="165" fill="#bbf7d0" stroke="#374151" stroke-width="1.6"/>
+<rect x="950" y="138" width="80" height="165" fill="#bfdbfe" stroke="#374151" stroke-width="1.6"/>
+<text x="950" y="156" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">U5</text>
+<text x="910" y="172" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">side A</text>
+<text x="990" y="172" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">side B</text>
+<rect x="870" y="326" width="80" height="164" fill="#bbf7d0" stroke="#374151" stroke-width="1.6"/>
+<rect x="950" y="326" width="80" height="164" fill="#bfdbfe" stroke="#374151" stroke-width="1.6"/>
+<text x="950" y="344" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">U6</text>
+<text x="910" y="360" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">side A</text>
+<text x="990" y="360" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">side B</text>
+<text x="950" y="318" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">SN74AVC4T245</text>
+<rect x="889.6" y="111" width="40.8" height="20" rx="10" fill="#fff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="910.0" y="126" font-size="12" text-anchor="middle" font-weight="bold" fill="#b91c1c">+3V3</text>
+<rect x="966.0" y="111" width="48.0" height="20" rx="10" fill="#fff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="990.0" y="126" font-size="12" text-anchor="middle" font-weight="bold" fill="#b91c1c">VTREF</text>
+<polyline points="570,160 800,160 800,182 870,182" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="700" y="152" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8">TCK / SWCLK</text>
+<rect x="650" y="200" width="110" height="95" rx="6" fill="#f5f3ff" stroke="#374151" stroke-width="1.6"/>
+<text x="705" y="222" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">U7</text>
+<text x="705" y="240" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">selector</text>
+<text x="705" y="256" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">1G3157</text>
+<polyline points="650,242 570,242" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="610" y="234" font-size="12" text-anchor="middle" font-weight="normal" fill="#1d4ed8">TDO</text>
+<polyline points="870,222 760,222" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="795" y="215" font-size="12" text-anchor="middle" font-weight="normal" fill="#1d4ed8">TDO_A</text>
+<polyline points="870,272 760,272" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="815" y="265" font-size="12" text-anchor="middle" font-weight="normal" fill="#1d4ed8">SWDIO_RD_A</text>
+<polyline points="570,412 870,412" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="620" y="404" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8">TMS</text>
+<polyline points="570,462 870,462" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="620" y="454" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8">TDI</text>
+<polyline points="835,462 835,372 870,372" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<circle cx="835" cy="462" r="4" fill="#1d4ed8"/>
+<text x="828" y="352" font-size="12" text-anchor="end" font-weight="normal" fill="#1d4ed8">in SWD, TDI</text>
+<text x="828" y="367" font-size="12" text-anchor="end" font-weight="normal" fill="#1d4ed8">writes SWDIO</text>
+<polyline points="570,135 925,135 925,138" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-ctl)"/>
+<text x="578" y="151" font-size="11" text-anchor="start" font-weight="normal" fill="#9333ea">nOE_MAIN (U5)</text>
+<polyline points="570,525 705,525 705,295" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-ctl)"/>
+<circle cx="705" cy="525" r="4" fill="#9333ea"/>
+<polyline points="705,525 950,525 950,490" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-ctl)"/>
+<text x="715" y="519" font-size="11" text-anchor="start" font-weight="normal" fill="#9333ea">nOE_JTAG (U6 gr. 2, U7 S)</text>
+<polyline points="570,555 895,555 895,490" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-ctl)"/>
+<text x="620" y="549" font-size="11" text-anchor="start" font-weight="normal" fill="#9333ea">nOE_SWD (U6 group 1)</text>
+<text x="714" y="312" font-size="12" text-anchor="start" font-weight="bold" fill="#9333ea">S</text>
+<polyline points="830,222 830,115 760,115" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="830" cy="222" r="4" fill="#6b7280"/>
+<polyline points="650,115 570,115" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-aux)"/>
+<rect x="650" y="103" width="110" height="24" rx="4" fill="#fff" stroke="#6b7280" stroke-dasharray="4 3" stroke-width="1.4"/>
+<text x="705" y="119" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">R11 not fitted</text>
+<text x="1080" y="122" font-size="12" text-anchor="middle" font-weight="bold" fill="#4b5563">100 Ω series</text>
+<polyline points="1030,182 1054,182" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="1054" y="172" width="52" height="20" fill="#fff" stroke="#374151" stroke-width="1.3"/>
+<text x="1080" y="186" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827">R15</text>
+<polyline points="1106,182 1340,182" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="1250" y="175" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8">T_TCK</text>
+<polyline points="1340,222 1106,222" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="1054" y="212" width="52" height="20" fill="#fff" stroke="#374151" stroke-width="1.3"/>
+<text x="1080" y="226" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827">R16</text>
+<polyline points="1054,222 1030,222" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="1250" y="215" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8">T_TDO</text>
+<rect x="1054" y="262" width="52" height="20" fill="#fff" stroke="#374151" stroke-width="1.3"/>
+<text x="1080" y="276" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827">R17</text>
+<rect x="1054" y="362" width="52" height="20" fill="#fff" stroke="#374151" stroke-width="1.3"/>
+<text x="1080" y="376" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827">R20</text>
+<rect x="1054" y="402" width="52" height="20" fill="#fff" stroke="#374151" stroke-width="1.3"/>
+<text x="1080" y="416" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827">R18</text>
+<polyline points="1054,272 1030,272" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<polyline points="1030,372 1054,372" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<polyline points="1030,412 1054,412" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<polyline points="1106,272 1130,272" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<polyline points="1106,372 1130,372" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<polyline points="1106,412 1130,412" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<polyline points="1130,272 1130,412" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="1130" cy="272" r="4" fill="#1d4ed8"/>
+<circle cx="1130" cy="372" r="4" fill="#1d4ed8"/>
+<circle cx="1130" cy="412" r="4" fill="#1d4ed8"/>
+<polyline points="1130,335 1340,335" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<circle cx="1130" cy="335" r="4" fill="#1d4ed8"/>
+<text x="1250" y="328" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8">T_TMS ↔</text>
+<text x="1236" y="298" font-size="11" text-anchor="start" font-weight="normal" fill="#4b5563" font-style='italic'>one pin,</text>
+<text x="1236" y="312" font-size="11" text-anchor="start" font-weight="normal" fill="#4b5563" font-style='italic'>three channels</text>
+<polyline points="1030,462 1054,462" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="1054" y="452" width="52" height="20" fill="#fff" stroke="#374151" stroke-width="1.3"/>
+<text x="1080" y="466" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827">R19</text>
+<polyline points="1106,462 1340,462" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="1250" y="455" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8">T_TDI</text>
+<text x="950" y="186" font-size="11" text-anchor="middle" font-weight="bold" fill="#111827">→ TCK</text>
+<text x="950" y="226" font-size="11" text-anchor="middle" font-weight="bold" fill="#111827">← TDO</text>
+<text x="950" y="276" font-size="11" text-anchor="middle" font-weight="bold" fill="#111827">← SWDIO read</text>
+<text x="950" y="376" font-size="11" text-anchor="middle" font-weight="bold" fill="#111827">→ SWDIO write</text>
+<text x="950" y="416" font-size="11" text-anchor="middle" font-weight="bold" fill="#111827">→ TMS</text>
+<text x="950" y="466" font-size="11" text-anchor="middle" font-weight="bold" fill="#111827">→ TDI</text>
+<rect x="870" y="565" width="90" height="50" rx="6" fill="#fff" stroke="#374151" stroke-width="1.6"/>
+<text x="915.0" y="585" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">Q1</text>
+<text x="915.0" y="603" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">BSS138</text>
+<polyline points="570,590 870,590" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-ctl)"/>
+<text x="620" y="584" font-size="11" text-anchor="start" font-weight="normal" fill="#9333ea">RST_GATE: high = reset asserted</text>
+<text x="620" y="606" font-size="11" text-anchor="start" font-weight="normal" fill="#9333ea">R29 4.7 kΩ to GND</text>
+<polyline points="960,590 1054,590" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="1054" y="580" width="52" height="20" fill="#fff" stroke="#374151" stroke-width="1.3"/>
+<text x="1080" y="594" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827">R30</text>
+<polyline points="1106,590 1340,590" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="1250" y="583" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8">T_NRST</text>
+<text x="1000" y="582" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">drain</text>
+<text x="915" y="632" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563" font-style='italic'>open drain: never drives high</text>
+<rect x="1165" y="150" width="62" height="330" rx="5" fill="#fff7ed" fill-opacity="0.55" stroke="#374151" stroke-width="1.6"/>
+<text x="1196" y="468" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">U8</text>
+<text x="1196" y="480" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827"></text>
+<rect x="1165" y="565" width="62" height="110" rx="5" fill="#fff7ed" fill-opacity="0.55" stroke="#374151" stroke-width="1.6"/>
+<text x="1196" y="614.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">U9</text>
+<text x="1196" y="630.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827"></text>
+<text x="1196" y="144" font-size="11" text-anchor="middle" font-weight="bold" fill="#4b5563">ESD TPD4E02B04</text>
+<rect x="1340" y="100" width="120" height="590" rx="6" fill="#fff" stroke="#374151" stroke-width="1.6"/>
+<text x="1400" y="120" font-size="16" text-anchor="middle" font-weight="bold" fill="#111827">J2</text>
+<text x="1400" y="136" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">10-pin target</text>
+<text x="1400" y="150" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">1.27 mm pitch</text>
+<text x="1346" y="186" font-size="11" text-anchor="start" font-weight="normal" fill="#111827">4 TCK/SWCLK</text>
+<text x="1346" y="226" font-size="11" text-anchor="start" font-weight="normal" fill="#111827">6 TDO/SWO</text>
+<text x="1346" y="339" font-size="11" text-anchor="start" font-weight="normal" fill="#111827">2 TMS/SWDIO</text>
+<text x="1346" y="466" font-size="11" text-anchor="start" font-weight="normal" fill="#111827">8 TDI</text>
+<text x="1346" y="594" font-size="11" text-anchor="start" font-weight="normal" fill="#111827">10 nRESET</text>
+<text x="1346" y="654" font-size="11" text-anchor="start" font-weight="normal" fill="#111827">1 VTref</text>
+<text x="1346" y="510" font-size="11" text-anchor="start" font-weight="normal" fill="#4b5563">3, 5 GND</text>
+<text x="1346" y="526" font-size="11" text-anchor="start" font-weight="normal" fill="#4b5563">9 GND via R31</text>
+<text x="1346" y="542" font-size="11" text-anchor="start" font-weight="normal" fill="#4b5563">7 key</text>
+<polyline points="1340,650 1106,650" fill="none" stroke="#b91c1c" stroke-width="2"/>
+<rect x="1054" y="640" width="52" height="20" fill="#fff" stroke="#374151" stroke-width="1.3"/>
+<text x="1080" y="654" font-size="11" text-anchor="middle" font-weight="normal" fill="#111827">R27</text>
+<text x="1080" y="676" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">10 Ω</text>
+<polyline points="1054,650 1000,650" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a-pwr)"/>
+<rect x="941.0" y="639" width="48.0" height="20" rx="10" fill="#fff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="965.0" y="654" font-size="12" text-anchor="middle" font-weight="bold" fill="#b91c1c">VTREF</text>
+<text x="1250" y="643" font-size="12" text-anchor="start" font-weight="normal" fill="#b91c1c">T_VTREF</text>
+<rect x="390" y="635" width="180" height="44" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<text x="480" y="654" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">D2 activity, D3 user</text>
+<text x="480" y="670" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">ACBUS3, ACBUS2</text>
+<polyline points="480,625 480,635" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a-aux)"/>
+<text x="30" y="716" font-size="15" text-anchor="start" font-weight="bold" fill="#111827">Power</text>
+<rect x="40" y="732" width="100" height="56" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<text x="90.0" y="752" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">J1 VBUS</text>
+<text x="90.0" y="770" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">5 V</text>
+<polyline points="140,760 190,760" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a-pwr)"/>
+<rect x="190" y="732" width="90" height="56" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<text x="235.0" y="752" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">FB1</text>
+<text x="235.0" y="770" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">ferrite</text>
+<polyline points="280,760 330,760" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a-pwr)"/>
+<rect x="330" y="732" width="120" height="56" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<text x="390.0" y="752" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">U2 LDO</text>
+<text x="390.0" y="770" font-size="12" text-anchor="middle" font-weight="normal" fill="#4b5563">TLV75533</text>
+<polyline points="450,760 510,760" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a-pwr)"/>
+<rect x="524.6" y="749" width="40.8" height="20" rx="10" fill="#fff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="545.0" y="764" font-size="12" text-anchor="middle" font-weight="bold" fill="#b91c1c">+3V3</text>
+<polyline points="580,760 640,760" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a-pwr)"/>
+<text x="650" y="746" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">U4 VCCIO and VREGIN, EEPROM, U7, U5 and U6 VCCA, D1 (power LED)</text>
+<text x="650" y="764" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">FB2 and FB3 with LC filter: U4 VPHY and VPLL</text>
+<text x="650" y="782" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">U4 VREGOUT generates +1V8 for VCORE</text>
+<text x="1170" y="746" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">VTREF: U5 and U6 VCCB, R28 100 kΩ to GND.</text>
+<text x="1170" y="764" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">With no target VTREF is at 0 V and the</text>
+<text x="1170" y="782" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">translators go high impedance.</text>
+<text x="30" y="815" font-size="15" text-anchor="start" font-weight="bold" fill="#111827">How mode and direction change</text>
+<text x="30" y="833" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">The translator DIR pins are fixed: nothing ever reverses. SWDIO has one channel per direction, and the OE pin enables the one needed.</text>
+<rect x="24" y="840" width="1452" height="22" fill="#f3f4f6"/>
+<text x="30" y="855" font-size="12" text-anchor="start" font-weight="bold" fill="#111827">State</text>
+<text x="300" y="855" font-size="12" text-anchor="start" font-weight="bold" fill="#111827">nOE_JTAG (AD7)</text>
+<text x="450" y="855" font-size="12" text-anchor="start" font-weight="bold" fill="#111827">nOE_SWD (AD6)</text>
+<text x="600" y="855" font-size="12" text-anchor="start" font-weight="bold" fill="#111827">U7 routes to AD2</text>
+<text x="760" y="855" font-size="12" text-anchor="start" font-weight="bold" fill="#111827">Driven towards target</text>
+<text x="1000" y="855" font-size="12" text-anchor="start" font-weight="bold" fill="#111827">Controlled by</text>
+<text x="30" y="876" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">JTAG</text>
+<text x="300" y="876" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">low</text>
+<text x="450" y="876" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">high</text>
+<text x="600" y="876" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">TDO</text>
+<text x="760" y="876" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">TCK, TMS, TDI</text>
+<text x="1000" y="876" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">OpenOCD layout_init</text>
+<text x="30" y="896" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWD, probe writes</text>
+<text x="300" y="896" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">high</text>
+<text x="450" y="896" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">low</text>
+<text x="600" y="896" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWDIO</text>
+<text x="760" y="896" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWCLK, SWDIO (from AD1)</text>
+<text x="1000" y="896" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWD_EN = 1, SWDIO_OE = 1</text>
+<text x="30" y="916" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWD, probe reads</text>
+<text x="300" y="916" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">high</text>
+<text x="450" y="916" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">high</text>
+<text x="600" y="916" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWDIO</text>
+<text x="760" y="916" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWCLK</text>
+<text x="1000" y="916" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWD_EN = 1, SWDIO_OE = 0</text>
+<text x="30" y="936" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">Before OpenOCD</text>
+<text x="300" y="936" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">high</text>
+<text x="450" y="936" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">high</text>
+<text x="600" y="936" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">SWDIO</text>
+<text x="760" y="936" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">nothing, nOE_MAIN is high too</text>
+<text x="1000" y="936" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">10 kΩ pull-ups on nOE</text>
+<polyline points="30,954 66,954" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-sig)"/>
+<text x="74" y="958" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">signal</text>
+<polyline points="170,954 206,954" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-ctl)"/>
+<text x="214" y="958" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">control from OpenOCD</text>
+<polyline points="400,954 436,954" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a-pwr)"/>
+<text x="444" y="958" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">power</text>
+<polyline points="570,954 606,954" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-aux)"/>
+<text x="614" y="958" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">auxiliary or optional</text>
+<text x="1470" y="958" font-size="11" text-anchor="end" font-weight="normal" fill="#4b5563">Not shown: bypass, 100 kΩ pull-downs, test points. Details: Probe-ably.kicad_sch</text>
+</svg>
