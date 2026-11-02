@@ -10,7 +10,9 @@
 //   control <request> <value> <index>     vendor control transfer (reset, bitmode...)
 //   gpio <out> <dir>                       channel A GPIO after a 0x80 or 0x82 command,
 //                                          16 bits, high byte = ACBUS
-//   clock <bits> <tms|data>                bits clocked out (count only)
+//   shift <bits> <flags>                   clocked transfer; flags: 1 = data out on DO
+//                                          (ADBUS1), 2 = data in on DI (ADBUS2),
+//                                          4 = TMS out (ADBUS3)
 //   unknown <opcode>                       command the decoder does not know
 //
 // Every read returns FAKE_FTDI_READ_BYTE (default 0xff) for data bits, i.e. a
@@ -129,7 +131,8 @@ static int shift_command(uint8_t op, const unsigned char *arg, int left)
 		int need = (tms || write) ? 2 : 1;
 		if (left < need)
 			return -1;
-		log_line(tms ? "clock %u tms" : "clock %u data", arg[0] + 1u, 0, 0);
+		unsigned flags = (tms ? 4u : (write ? 1u : 0u)) | (read ? 2u : 0u);
+		log_line("shift %u %u %u", arg[0] + 1u, flags, 0);
 		if (read)
 			expect_read(1);
 		return need;
@@ -139,7 +142,7 @@ static int shift_command(uint8_t op, const unsigned char *arg, int left)
 	unsigned bytes = (arg[0] | (arg[1] << 8)) + 1u;
 	if (write && left < 2 + (int)bytes)
 		return -1;
-	log_line("clock %u data", bytes * 8, 0, 0);
+	log_line("shift %u %u %u", bytes * 8, (write ? 1u : 0u) | (read ? 2u : 0u), 0);
 	if (read)
 		expect_read(bytes);
 	return 2 + (write ? (int)bytes : 0);

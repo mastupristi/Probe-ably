@@ -122,11 +122,17 @@ def run(board: Board, netlist: Netlist, scenario: Scenario) -> list[Result]:
 
 
 def pin_state_scenario(
-    netlist: Netlist, name: str, gpio: Gpio, *, vtref: float, input_pullup_ohm: float | None
+    netlist: Netlist,
+    name: str,
+    gpio: Gpio,
+    *,
+    vtref: float,
+    input_pullup_ohm: float | None,
+    checks: tuple[Check, ...] = (),
 ) -> Scenario:
-    """Any GPIO state, e.g. one recorded from OpenOCD: only the checks that always apply
-    (output conflicts, undefined inputs, overvoltage on the target pins)."""
-    return Scenario(name, lambda: _stimulus(netlist, vtref, _from_gpio(gpio, input_pullup_ohm)))
+    """Any GPIO state, e.g. one recorded from OpenOCD: the checks that always apply
+    (output conflicts, undefined inputs, overvoltage on the target pins) plus `checks`."""
+    return Scenario(name, lambda: _stimulus(netlist, vtref, _from_gpio(gpio, input_pullup_ohm)), checks)
 
 
 def all_scenarios(netlist: Netlist, cfg: AdapterConfig) -> list[Scenario]:
@@ -144,7 +150,7 @@ def all_scenarios(netlist: Netlist, cfg: AdapterConfig) -> list[Scenario]:
 
 
 def _power_on(netlist: Netlist, cfg: AdapterConfig, vtref: float) -> Iterator[Scenario]:
-    quiet = (_not_driven(SWDIO_TMS), _not_driven(SWCLK_TCK), _not_driven(TDI), _not_driven(NRESET))
+    quiet = (not_driven(SWDIO_TMS), not_driven(SWCLK_TCK), not_driven(TDI), not_driven(NRESET))
     released = _expect(TargetEnd(NRESET), Logic.HIGH)
     for pullup in FT_PULLUP_CASES:
         tag = _pullup_tag(pullup)
@@ -170,10 +176,10 @@ def _jtag_and_swd(netlist: Netlist, cfg: AdapterConfig, vtref: float) -> Iterato
         f"JTAG, VTref {vtref} V",
         gpio_stimulus(lambda: ocd.initial_gpio(cfg, swd=False)),
         (
-            _follows(FtEnd(TCK), TargetEnd(SWCLK_TCK)),
-            _follows(FtEnd(TDI_DO), TargetEnd(TDI)),
-            _follows(FtEnd(TMS), TargetEnd(SWDIO_TMS)),
-            _follows(TargetEnd(SWO_TDO), FtEnd(TDO_DI)),
+            follows(FtEnd(TCK), TargetEnd(SWCLK_TCK)),
+            follows(FtEnd(TDI_DO), TargetEnd(TDI)),
+            follows(FtEnd(TMS), TargetEnd(SWDIO_TMS)),
+            follows(TargetEnd(SWO_TDO), FtEnd(TDO_DI)),
             released,
         ),
     )
@@ -182,9 +188,9 @@ def _jtag_and_swd(netlist: Netlist, cfg: AdapterConfig, vtref: float) -> Iterato
         f"SWD write, VTref {vtref} V",
         gpio_stimulus(lambda: ocd.swdio_enable(init(cfg, swd=True), cfg, enable=True)),
         (
-            _follows(FtEnd(TCK), TargetEnd(SWCLK_TCK)),
-            _follows(FtEnd(TDI_DO), TargetEnd(SWDIO_TMS)),
-            _not_driven(TDI),
+            follows(FtEnd(TCK), TargetEnd(SWCLK_TCK)),
+            follows(FtEnd(TDI_DO), TargetEnd(SWDIO_TMS)),
+            not_driven(TDI),
             released,
         ),
     )
@@ -192,10 +198,10 @@ def _jtag_and_swd(netlist: Netlist, cfg: AdapterConfig, vtref: float) -> Iterato
         f"SWD read, VTref {vtref} V",
         gpio_stimulus(lambda: ocd.swdio_enable(init(cfg, swd=True), cfg, enable=False)),
         (
-            _follows(FtEnd(TCK), TargetEnd(SWCLK_TCK)),
-            _follows(TargetEnd(SWDIO_TMS), FtEnd(TDO_DI)),
-            _not_driven(SWDIO_TMS),
-            _not_driven(TDI),
+            follows(FtEnd(TCK), TargetEnd(SWCLK_TCK)),
+            follows(TargetEnd(SWDIO_TMS), FtEnd(TDO_DI)),
+            not_driven(SWDIO_TMS),
+            not_driven(TDI),
             released,
         ),
     )
@@ -245,7 +251,7 @@ def _leds(netlist: Netlist, cfg: AdapterConfig) -> Iterator[Scenario]:
 
 
 def _no_target(netlist: Netlist, cfg: AdapterConfig) -> Iterator[Scenario]:
-    quiet = (_not_driven(SWDIO_TMS), _not_driven(SWCLK_TCK), _not_driven(TDI))
+    quiet = (not_driven(SWDIO_TMS), not_driven(SWCLK_TCK), not_driven(TDI))
     yield Scenario(
         "JTAG, no target (VTref 0 V)",
         lambda: _stimulus(netlist, 0.0, _from_gpio(ocd.initial_gpio(cfg, swd=False), None)),
@@ -336,7 +342,7 @@ def overvoltage(ctx: Context, evaluation: Evaluation) -> list[str]:
     return failures
 
 
-def _follows(source: Endpoint, destination: Endpoint) -> Check:
+def follows(source: Endpoint, destination: Endpoint) -> Check:
     """Destination copies source, for source low and high (path and polarity)."""
 
     def check(ctx: Context) -> list[str]:
@@ -358,7 +364,7 @@ def _follows(source: Endpoint, destination: Endpoint) -> Check:
     return check
 
 
-def _not_driven(pin: str) -> Check:
+def not_driven(pin: str) -> Check:
     """No probe output drives this target pin (on J2 and J3)."""
 
     def check(ctx: Context) -> list[str]:

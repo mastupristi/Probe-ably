@@ -1,8 +1,10 @@
 """Record the GPIO writes of the real OpenOCD 0.12.0 and check each state on the model.
 
 OpenOCD runs against tools/fake_ftdi (an FT2232H stand-in loaded with LD_PRELOAD),
-so its own ftdi driver decides the pin states. Two things are checked:
+so its own ftdi driver decides the pin states. Three things are checked:
 - every recorded state passes the always-on checks of the model;
+- every clocked transfer happens in a state where its path is open (data out reaches
+  TDI or SWDIO, data in comes back from TDO or SWDIO, TMS reaches pin 2);
 - the states that ocd.py predicts from its copy of ftdi.c do occur in the recording.
 """
 
@@ -19,7 +21,26 @@ import fake_ftdi
 from board_model import ocd
 from board_model.netlist import Netlist
 from board_model.ocd import AdapterConfig, Gpio, Level, SrstType
-from board_model.scenarios import FT_RPU_MIN_OHM, VTREF_CASES_V, Result, Scenario, pin_state_scenario
+from board_model.scenarios import (
+    FT_RPU_MIN_OHM,
+    SWCLK_TCK,
+    SWDIO_TMS,
+    SWO_TDO,
+    TCK,
+    TDI,
+    TDI_DO,
+    TDO_DI,
+    TMS,
+    VTREF_CASES_V,
+    Check,
+    FtEnd,
+    Result,
+    Scenario,
+    TargetEnd,
+    follows,
+    not_driven,
+    pin_state_scenario,
+)
 from board_model.simulate import Severity
 
 SIO_SET_BITMODE_REQUEST = 11  # FTDI vendor request; low byte of value = output mask
@@ -31,15 +52,20 @@ class ReplayError(Exception):
     """The fake FT2232H could not be built or OpenOCD could not be run."""
 
 
+SHIFT_DATA_OUT, SHIFT_DATA_IN, SHIFT_TMS = 1, 2, 4  # flags logged by fake_ftdi.c
+
+
 @dataclass(frozen=True, slots=True)
 class Session:
     name: str
+    swd: bool
     commands: tuple[str, ...]
 
 
 SESSIONS = (
     Session(
         "JTAG, reset push-pull, user LED",
+        False,
         (
             "transport select jtag",
             "init",
@@ -51,6 +77,7 @@ SESSIONS = (
     ),
     Session(
         "JTAG, reset open-drain",
+        False,
         (
             "transport select jtag",
             "reset_config srst_only srst_open_drain",
@@ -61,6 +88,7 @@ SESSIONS = (
     ),
     Session(
         "SWD",
+        True,
         (
             "transport select swd",
             "swd newdap chip cpu -enable",
@@ -75,6 +103,20 @@ SESSIONS = (
 class Recorded:
     session: str
     states: tuple[Gpio, ...]  # in order, consecutive duplicates removed
+    transfers: frozenset[tuple[Gpio, int]] = frozenset()  # (state in effect, shift flags)
+
+
+def parse_transfers(text: str) -> frozenset[tuple[Gpio, int]]:
+    """Distinct (GPIO state, shift flags) pairs: each clocked transfer with the pins it ran on."""
+    state = Gpio(0, 0)
+    pairs = set()
+    for line in text.splitlines():
+        words = line.split()
+        if words[:1] == ["gpio"]:
+            state = Gpio(int(words[1], 16), int(words[2], 16))
+        elif words[:1] == ["shift"]:
+            pairs.add((state, int(words[2])))
+    return frozenset(pairs)
 
 
 def parse_log(text: str) -> list[Gpio]:
@@ -101,7 +143,11 @@ def bitmode_variants(state: Gpio) -> list[Gpio]:
 
 def record(cfg_path: Path, sessions: tuple[Session, ...] = SESSIONS) -> list[Recorded]:
     with fake_ftdi.library() as library:
-        return [Recorded(s.name, tuple(parse_log(_run_openocd(cfg_path, s, library)))) for s in sessions]
+        recordings = []
+        for session in sessions:
+            log = _run_openocd(cfg_path, session, library)
+            recordings.append(Recorded(session.name, tuple(parse_log(log)), parse_transfers(log)))
+        return recordings
 
 
 def replay_scenarios(netlist: Netlist, recordings: list[Recorded]) -> list[Scenario]:
@@ -122,6 +168,48 @@ def replay_scenarios(netlist: Netlist, recordings: list[Recorded]) -> list[Scena
                             pin_state_scenario(netlist, name, gpio, vtref=vtref, input_pullup_ohm=pullup)
                         )
     return scenarios
+
+
+def transfer_scenarios(netlist: Netlist, recordings: list[Recorded]) -> list[Scenario]:
+    """Each recorded transfer, checked for an open path in the state it ran in."""
+    swd = {s.name: s.swd for s in SESSIONS}
+    scenarios = []
+    for rec in recordings:
+        for gpio, flags in sorted(rec.transfers, key=lambda p: (p[0].output, p[0].direction, p[1])):
+            checks = _transfer_checks(flags, swd=swd[rec.session])
+            for vtref in VTREF_CASES_V:
+                name = (
+                    f"{_REPLAY} transfer, {rec.session}, {_describe_shift(flags)} "
+                    f"(out 0x{gpio.output:04x}, dir 0x{gpio.direction:04x}), VTref {vtref} V"
+                )
+                scenarios.append(
+                    pin_state_scenario(netlist, name, gpio, vtref=vtref, input_pullup_ohm=None, checks=checks)
+                )
+    return scenarios
+
+
+def _transfer_checks(flags: int, *, swd: bool) -> tuple[Check, ...]:
+    data_pin = SWDIO_TMS if swd else TDI
+    return_pin = SWDIO_TMS if swd else SWO_TDO
+    checks: list[Check] = [follows(FtEnd(TCK), TargetEnd(SWCLK_TCK))]
+    if flags & SHIFT_DATA_OUT:
+        checks.append(follows(FtEnd(TDI_DO), TargetEnd(data_pin)))
+    if flags & SHIFT_DATA_IN:
+        checks.append(follows(TargetEnd(return_pin), FtEnd(TDO_DI)))
+        if swd and not flags & SHIFT_DATA_OUT:
+            checks.append(not_driven(SWDIO_TMS))
+    if flags & SHIFT_TMS:
+        checks.append(_tms_not_in_swd if swd else follows(FtEnd(TMS), TargetEnd(SWDIO_TMS)))
+    return tuple(checks)
+
+
+def _tms_not_in_swd(_ctx: object) -> list[str]:
+    return ["TMS shift command in an SWD session"]
+
+
+def _describe_shift(flags: int) -> str:
+    parts = [n for bit, n in ((SHIFT_TMS, "TMS out"), (SHIFT_DATA_OUT, "data out"), (SHIFT_DATA_IN, "data in")) if flags & bit]
+    return " + ".join(parts) or "clock only"
 
 
 def prediction_results(cfg: AdapterConfig, recordings: list[Recorded]) -> list[Result]:

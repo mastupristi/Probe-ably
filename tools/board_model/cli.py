@@ -12,9 +12,11 @@ from fake_ftdi import FakeFtdiError
 from board_model.kicad import KicadError, exported_netlist
 from board_model.netlist import Netlist, NetlistError, load_kicad_xml
 from board_model.ocd import AdapterConfig, CfgError, parse_cfg
-from board_model.replay import ReplayError, prediction_results, record, replay_scenarios
+from board_model.replay import ReplayError, prediction_results, record, replay_scenarios, transfer_scenarios
 from board_model.scenarios import Result, all_scenarios, run
 from board_model.simulate import ModelError, Severity
+from board_model.timing import report as timing_report
+from board_model.timing import speed_problem
 
 _REPO = Path(__file__).resolve().parents[2]
 DEFAULT_SCHEMATIC = _REPO / "Probe-ably" / "Probe-ably.kicad_sch"
@@ -24,6 +26,9 @@ EXIT_FAIL, EXIT_ERROR = 1, 2
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.timing:
+        print(timing_report())
+        return 0
     try:
         cfg = parse_cfg(args.cfg.read_text(encoding="utf-8"))
         netlist = _load_netlist(args)
@@ -39,14 +44,18 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 def check(netlist: Netlist, cfg: AdapterConfig) -> list[Result]:
     board = build_board(netlist)
-    return [result for scenario in all_scenarios(netlist, cfg) for result in run(board, netlist, scenario)]
+    results = [result for scenario in all_scenarios(netlist, cfg) for result in run(board, netlist, scenario)]
+    problem = speed_problem(cfg.speed_khz)
+    timing = Result("TCK speed vs timing budget", Severity.FAIL if problem else None, problem or "within budget")
+    return [*results, timing]
 
 
 def replay(netlist: Netlist, cfg: AdapterConfig, cfg_path: Path) -> list[Result]:
     """Check every GPIO state recorded from the real OpenOCD (tools/fake_ftdi)."""
     recordings = record(cfg_path)
     board = build_board(netlist)
-    results = [r for s in replay_scenarios(netlist, recordings) for r in run(board, netlist, s)]
+    scenarios = replay_scenarios(netlist, recordings) + transfer_scenarios(netlist, recordings)
+    results = [r for s in scenarios for r in run(board, netlist, s)]
     return results + prediction_results(cfg, recordings)
 
 
@@ -61,6 +70,7 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="also run OpenOCD against a fake FT2232H and check every recorded pin state (needs gcc, openocd)",
     )
+    parser.add_argument("--timing", action="store_true", help="print the TCK timing budget table and exit")
     parser.add_argument("-v", "--verbose", action="store_true", help="also list passing scenarios")
     return parser
 

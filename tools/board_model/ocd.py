@@ -47,6 +47,7 @@ class AdapterConfig:
     direction_init: int
     signals: Mapping[str, Signal]
     srst_type: SrstType
+    speed_khz: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,6 +71,7 @@ def parse_cfg(text: str) -> AdapterConfig:
     init: tuple[int, int] | None = None
     signals: dict[str, Signal] = {}
     srst_type = SrstType.OPEN_DRAIN
+    speed_khz: int | None = None
     for line_no, line in enumerate(text.splitlines(), start=1):
         words = shlex.split(line, comments=True)
         if words[:2] == ["ftdi", "layout_init"]:
@@ -77,13 +79,15 @@ def parse_cfg(text: str) -> AdapterConfig:
         elif words[:2] == ["ftdi", "layout_signal"]:
             signal = _signal(words[2:], line_no)
             signals[signal.name] = signal
+        elif words[:2] == ["adapter", "speed"]:
+            speed_khz = _number(words, 2, line_no)
         elif words[:1] == ["reset_config"]:
             for srst in SrstType:
                 if srst.value in words:
                     srst_type = srst
     if init is None:
         raise CfgError("no 'ftdi layout_init' in the cfg")
-    return AdapterConfig(init[0], init[1], signals, srst_type)
+    return AdapterConfig(init[0], init[1], signals, srst_type, speed_khz)
 
 
 def with_srst_type(cfg: AdapterConfig, srst_type: SrstType) -> AdapterConfig:

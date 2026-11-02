@@ -78,6 +78,7 @@ CFG_MUTATIONS: dict[str, tuple[str, str]] = {
     "SWD_EN with inverted polarity": ("SWD_EN -data 0x0080", "SWD_EN -ndata 0x0080"),
     "LED_USER on the activity LED pin": ("LED_USER -ndata 0x0400", "LED_USER -ndata 0x0800"),
     "nSRST on ADBUS4": ("nSRST -ndata 0x0020 -oe 0x0020", "nSRST -ndata 0x0010 -oe 0x0010"),
+    "adapter speed 15 MHz, beyond the timing budget": ("adapter speed 5000", "adapter speed 15000"),
 }
 
 

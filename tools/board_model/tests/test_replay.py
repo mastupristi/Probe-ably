@@ -11,7 +11,16 @@ from board_model.board import build_board
 from board_model.cli import DEFAULT_CFG
 from board_model.netlist import Netlist
 from board_model.ocd import Gpio, parse_cfg
-from board_model.replay import SESSIONS, Recorded, parse_log, prediction_results, record, replay_scenarios
+from board_model.replay import (
+    SESSIONS,
+    Recorded,
+    parse_log,
+    parse_transfers,
+    prediction_results,
+    record,
+    replay_scenarios,
+    transfer_scenarios,
+)
 from board_model.scenarios import run
 from board_model.simulate import Severity
 
@@ -25,6 +34,11 @@ def test_parse_log_keeps_bitmode_state_and_drops_repeats() -> None:
     assert parse_log(log) == [Gpio(0, 0x0B), Gpio(0x0048, 0x00EB), Gpio(0x0C48, 0x0EEB)]
 
 
+def test_parse_transfers_pairs_each_shift_with_the_state_in_effect() -> None:
+    log = "gpio 0x0c88 0x0eeb\nshift 8 1 0\ngpio 0x0cc8 0x0eeb\nshift 32 2 0\nshift 6 2 0\n"
+    assert parse_transfers(log) == {(Gpio(0x0C88, 0x0EEB), 1), (Gpio(0x0CC8, 0x0EEB), 2)}
+
+
 def test_missing_prediction_fails(cfg_text: str) -> None:
     cfg = parse_cfg(cfg_text)
     empty = [Recorded(s.name, (Gpio(0, 0),)) for s in SESSIONS]
@@ -34,7 +48,8 @@ def test_missing_prediction_fails(cfg_text: str) -> None:
 def _replay_failures(netlist: Netlist, cfg_path: Path) -> list[str]:
     recordings = record(cfg_path)
     board = build_board(netlist)
-    results = [r for s in replay_scenarios(netlist, recordings) for r in run(board, netlist, s)]
+    scenarios = replay_scenarios(netlist, recordings) + transfer_scenarios(netlist, recordings)
+    results = [r for s in scenarios for r in run(board, netlist, s)]
     results += prediction_results(parse_cfg(cfg_path.read_text(encoding="utf-8")), recordings)
     return [f"{r.scenario}: {r.message}" for r in results if r.severity is Severity.FAIL]
 
@@ -49,3 +64,16 @@ def test_replay_catches_swdio_write_enabled_at_init(netlist: Netlist, cfg_text: 
     broken = tmp_path / "broken.cfg"
     broken.write_text(cfg_text.replace("layout_init 0x0c48 0x0eeb", "layout_init 0x0c08 0x0eeb"), encoding="utf-8")
     assert any("outputs drive the node" in f for f in _replay_failures(netlist, broken))
+
+
+@needs_tools
+def test_replay_catches_swd_writes_that_never_reach_the_target(
+    netlist: Netlist, cfg_text: str, tmp_path: Path
+) -> None:
+    """Without SWDIO_OE every pin state is safe, but SWD data out is clocked with the buffer off."""
+    broken = tmp_path / "broken.cfg"
+    lines = [line for line in cfg_text.splitlines() if "layout_signal SWDIO_OE" not in line]
+    broken.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    failures = _replay_failures(netlist, broken)
+    assert failures
+    assert all("transfer" in f for f in failures)
