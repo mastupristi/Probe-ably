@@ -13808,14 +13808,15 @@
 				)
 			)
 		)
-		(property "Value" "SHF-105-01-L-D-SM"
-			(at 372.7 69.4 0)
+		(property "Value" "HX JN1.27-2x5 TP H4.9"
+			(at 385.064 69.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Probe-ably:BoxHeader_2x05_P1.27mm_SMD_Universal"
@@ -13850,7 +13851,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5188550"
+		(property "LCSC" "C42372555"
 			(at 386.08 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -13872,7 +13873,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "SHF-105-01-L-D-SM"
+		(property "MFR.Part #" "HX JN1.27-2x5 TP H4.9"
 			(at 386.08 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -21056,7 +21057,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "33pF"
+		(property "Value" "18pF"
 			(at 116.332 192.405 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21099,7 +21100,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1562"
+		(property "LCSC" "C1549"
 			(at 114.3 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -21121,7 +21122,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402CG330J500NT"
+		(property "MFR.Part #" "0402CG180J500NT"
 			(at 114.3 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -21816,7 +21817,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C9002"
+		(property "LCSC" "C479193"
 			(at 129.54 182.88 270)
 			(hide yes)
 			(show_name no)
@@ -21838,7 +21839,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "X322512MSB4SI"
+		(property "MFR.Part #" "S3212000121080"
 			(at 129.54 182.88 270)
 			(hide yes)
 			(show_name no)
@@ -21968,7 +21969,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "33pF"
+		(property "Value" "18pF"
 			(at 106.172 182.245 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22011,7 +22012,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1562"
+		(property "LCSC" "C1549"
 			(at 104.14 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -22033,7 +22034,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402CG330J500NT"
+		(property "MFR.Part #" "0402CG180J500NT"
 			(at 104.14 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -28103,6 +28104,425 @@
 			(project "Probe-ably"
 				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
 					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 370.84 45.72) (xy 370.84 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cca1a8f5-1811-4d94-82bb-a25cc150cca6")
+	)
+	(wire
+		(pts
+			(xy 370.84 53.34) (xy 370.84 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85eaa5e7-aa75-484b-a612-8ed95386c5c9")
+	)
+	(wire
+		(pts
+			(xy 370.84 60.96) (xy 360.68 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "064a2dad-88ae-4e66-821e-7e87d12cbde4")
+	)
+	(junction
+		(at 370.84 45.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8b85b8c9-9e31-402c-8374-ccac517f9b56")
+	)
+	(junction
+		(at 360.68 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cf4ff65a-d146-4335-816d-3dc487e22263")
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 76.2 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "019f0aec-72f9-4197-a0d0-93cdb76c0053")
+		(property "Netclass" "POWER"
+			(at 76.8985 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 96.52 85.09 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7acc2e8d-f206-414c-ad0c-5b985160e76c")
+		(property "Netclass" "POWER"
+			(at 99.7585 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 162.56 33.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "18fe8732-e9a5-4876-a792-3d2add567252")
+		(property "Netclass" "POWER"
+			(at 163.2585 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 198.12 33.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb235f24-3504-41d2-affd-8aa22b74b5a3")
+		(property "Netclass" "POWER"
+			(at 198.8185 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 220.98 33.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7323fb47-2a9a-4809-bf98-aafa7a2b0755")
+		(property "Netclass" "POWER"
+			(at 221.6785 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 238.76 33.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "853043ac-212a-4bb6-b49f-207d312d0ed9")
+		(property "Netclass" "POWER"
+			(at 239.4585 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 340.36 29.21 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f1ad7395-c29d-4548-bcfe-e4c3b85c6388")
+		(property "Netclass" "POWER"
+			(at 337.1215 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 381.0 45.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5f7fdfab-cbb0-468a-b953-fd78f97b0c1b")
+		(property "Netclass" "POWER"
+			(at 381.6985 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 116.84 124.46 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fad73be3-29e8-4986-bf62-4ac502647d57")
+		(property "Netclass" "USB"
+			(at 117.5385 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 116.84 127.0 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b322441d-a49b-40df-afaf-d90effba6e7b")
+		(property "Netclass" "USB"
+			(at 117.5385 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 50.8 124.46 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f7c8fd68-c5e7-4100-a4e6-69bc4a75aee5")
+		(property "Netclass" "USB"
+			(at 51.4985 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 66.04 127.0 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0bdae413-427d-4159-b987-b0cc13795951")
+		(property "Netclass" "USB"
+			(at 66.7385 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 370.84 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "de3fdaa8-cd17-467b-8d97-52953846dd8f")
+		(property "Reference" "R36"
+			(at 368.808 50.165 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "22k"
+			(at 368.808 52.705 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 370.84 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 370.84 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25768"
+			(at 370.84 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLC" "0402"
+			(at 370.84 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "0402WGF2202TCE"
+			(at 370.84 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ce56d9f3-9f5e-4432-aabd-44f60a160d30")
+		)
+		(pin "2"
+			(uuid "116005d0-a9b4-4da3-a073-9525a591de6d")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "R36")
 					(unit 1)
 				)
 			)
