@@ -8,9 +8,11 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from board_model.board import build_board
+from fake_ftdi import FakeFtdiError
 from board_model.kicad import KicadError, exported_netlist
 from board_model.netlist import Netlist, NetlistError, load_kicad_xml
 from board_model.ocd import AdapterConfig, CfgError, parse_cfg
+from board_model.replay import ReplayError, prediction_results, record, replay_scenarios
 from board_model.scenarios import Result, all_scenarios, run
 from board_model.simulate import ModelError, Severity
 
@@ -26,7 +28,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         cfg = parse_cfg(args.cfg.read_text(encoding="utf-8"))
         netlist = _load_netlist(args)
         results = check(netlist, cfg)
-    except (OSError, CfgError, NetlistError, KicadError, ModelError) as exc:
+        if args.replay_openocd:
+            results += replay(netlist, cfg, args.cfg)
+    except (OSError, CfgError, NetlistError, KicadError, ModelError, ReplayError, FakeFtdiError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_ERROR
     _print(results, verbose=args.verbose)
@@ -38,12 +42,25 @@ def check(netlist: Netlist, cfg: AdapterConfig) -> list[Result]:
     return [result for scenario in all_scenarios(netlist, cfg) for result in run(board, netlist, scenario)]
 
 
+def replay(netlist: Netlist, cfg: AdapterConfig, cfg_path: Path) -> list[Result]:
+    """Check every GPIO state recorded from the real OpenOCD (tools/fake_ftdi)."""
+    recordings = record(cfg_path)
+    board = build_board(netlist)
+    results = [r for s in replay_scenarios(netlist, recordings) for r in run(board, netlist, s)]
+    return results + prediction_results(cfg, recordings)
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="board_model", description=__doc__)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--schematic", type=Path, default=DEFAULT_SCHEMATIC, help="KiCad schematic (exported on a temporary copy)")
     source.add_argument("--netlist", type=Path, help="KiCad XML netlist, instead of exporting one")
     parser.add_argument("--cfg", type=Path, default=DEFAULT_CFG, help="OpenOCD interface cfg")
+    parser.add_argument(
+        "--replay-openocd",
+        action="store_true",
+        help="also run OpenOCD against a fake FT2232H and check every recorded pin state (needs gcc, openocd)",
+    )
     parser.add_argument("-v", "--verbose", action="store_true", help="also list passing scenarios")
     return parser
 

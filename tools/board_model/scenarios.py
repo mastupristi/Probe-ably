@@ -121,6 +121,14 @@ def run(board: Board, netlist: Netlist, scenario: Scenario) -> list[Result]:
     return results
 
 
+def pin_state_scenario(
+    netlist: Netlist, name: str, gpio: Gpio, *, vtref: float, input_pullup_ohm: float | None
+) -> Scenario:
+    """Any GPIO state, e.g. one recorded from OpenOCD: only the checks that always apply
+    (output conflicts, undefined inputs, overvoltage on the target pins)."""
+    return Scenario(name, lambda: _stimulus(netlist, vtref, _from_gpio(gpio, input_pullup_ohm)))
+
+
 def all_scenarios(netlist: Netlist, cfg: AdapterConfig) -> list[Scenario]:
     scenarios: list[Scenario] = []
     for vtref in VTREF_CASES_V:
