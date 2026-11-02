@@ -22,8 +22,19 @@ def test_real_design_has_no_failures(netlist: Netlist, cfg_text: str) -> None:
     assert failures(netlist, cfg_text) == []
 
 
-def test_real_design_has_no_warnings(netlist: Netlist, cfg_text: str) -> None:
-    assert failures(netlist, cfg_text, Severity.WARN) == []
+POWER = "power budget and USB limits"
+# Accepted power warnings (input capacitance of C1 at 5 V, about 100 mA before USB configuration
+# like every bus-powered FT2232H, suspend current): anything else must be looked at.
+ACCEPTED_POWER_WARNINGS = ("LDO input capacitance", "before USB configuration", "suspend at least")
+
+
+def test_real_design_has_no_logic_warnings(netlist: Netlist, cfg_text: str) -> None:
+    assert [r for r in failures(netlist, cfg_text, Severity.WARN) if r.scenario != POWER] == []
+
+
+def test_only_accepted_power_warnings(netlist: Netlist, cfg_text: str) -> None:
+    warnings = [r.message for r in failures(netlist, cfg_text, Severity.WARN) if r.scenario == POWER]
+    assert all(any(a in w for a in ACCEPTED_POWER_WARNINGS) for w in warnings), warnings
 
 
 def _with_value(n: Netlist, ref: str, value: str) -> Netlist:
@@ -63,6 +74,7 @@ NETLIST_MUTATIONS: dict[str, Callable[[Netlist], Netlist]] = {
     "R33 (nOE_JTAG pull-up) not fitted": lambda n: mark_dnp(n, "R33"),
     "R29 (Q1 gate pull-down) not fitted": lambda n: mark_dnp(n, "R29"),
     "J3 pin 4 on the TDO net": lambda n: rewire(n, PinRef("J3", "4"), "/T_TDO"),
+    "C1 on VBUS at 22 uF (USB allows 10 uF)": lambda n: _with_value(n, "C1", "22uF"),
     "U5 VCCB on +3V3 instead of VTref": lambda n: rewire(n, PinRef("U5", "16"), "+3V3"),
     "U6 VCCB on +3V3 instead of VTref": lambda n: rewire(n, PinRef("U6", "16"), "+3V3"),
     "R36 (nRESET pull-up) to +3V3 instead of VTref": lambda n: rewire(n, PinRef("R36", "1"), "+3V3"),

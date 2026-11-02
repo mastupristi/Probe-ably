@@ -135,6 +135,11 @@ def pin_state_scenario(
     return Scenario(name, lambda: _stimulus(netlist, vtref, _from_gpio(gpio, input_pullup_ohm)), checks)
 
 
+def jtag_idle_stimulus(netlist: Netlist, cfg: AdapterConfig, *, vtref: float = 3.3) -> Stimulus:
+    """Pins as OpenOCD leaves them after init in JTAG, with a typical target."""
+    return _stimulus(netlist, vtref, _from_gpio(ocd.initial_gpio(cfg, swd=False), None))
+
+
 def all_scenarios(netlist: Netlist, cfg: AdapterConfig) -> list[Scenario]:
     scenarios: list[Scenario] = []
     for vtref in VTREF_CASES_V:

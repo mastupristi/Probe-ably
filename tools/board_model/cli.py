@@ -13,7 +13,9 @@ from board_model.kicad import KicadError, exported_netlist
 from board_model.netlist import Netlist, NetlistError, load_kicad_xml
 from board_model.ocd import AdapterConfig, CfgError, parse_cfg
 from board_model.replay import ReplayError, prediction_results, record, replay_scenarios, transfer_scenarios
-from board_model.scenarios import Result, all_scenarios, run
+from board_model import power
+from board_model.ocd import OcdError
+from board_model.scenarios import Result, all_scenarios, jtag_idle_stimulus, run
 from board_model.simulate import ModelError, Severity
 from board_model.timing import report as timing_report
 from board_model.timing import speed_problem
@@ -28,6 +30,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.timing:
         print(timing_report())
+        return 0
+    if args.power:
+        try:
+            netlist = _load_netlist(args)
+            cfg = parse_cfg(args.cfg.read_text(encoding="utf-8"))
+            print(power.text(power_report(netlist, cfg)))
+        except (OSError, CfgError, NetlistError, KicadError, ModelError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return EXIT_ERROR
         return 0
     try:
         cfg = parse_cfg(args.cfg.read_text(encoding="utf-8"))
@@ -47,7 +58,22 @@ def check(netlist: Netlist, cfg: AdapterConfig) -> list[Result]:
     results = [result for scenario in all_scenarios(netlist, cfg) for result in run(board, netlist, scenario)]
     problem = speed_problem(cfg.speed_khz)
     timing = Result("TCK speed vs timing budget", Severity.FAIL if problem else None, problem or "within budget")
-    return [*results, timing]
+    found = power.problems(power_report(netlist, cfg))
+    power_results = [Result("power budget and USB limits", s, m) for s, m in found] or [
+        Result("power budget and USB limits", None, "within limits")
+    ]
+    return [*results, timing, *power_results]
+
+
+def power_report(netlist: Netlist, cfg: AdapterConfig) -> power.PowerReport:
+    board = build_board(netlist)
+    stimuli = []
+    for scenario in all_scenarios(netlist, cfg):
+        try:
+            stimuli.append(scenario.stimulus())
+        except OcdError:
+            continue  # reported by the scenario itself
+    return power.build_report(netlist, board, jtag_idle_stimulus(netlist, cfg), stimuli)
 
 
 def replay(netlist: Netlist, cfg: AdapterConfig, cfg_path: Path) -> list[Result]:
@@ -70,6 +96,7 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="also run OpenOCD against a fake FT2232H and check every recorded pin state (needs gcc, openocd)",
     )
+    parser.add_argument("--power", action="store_true", help="print the power budget and exit")
     parser.add_argument("--timing", action="store_true", help="print the TCK timing budget table and exit")
     parser.add_argument("-v", "--verbose", action="store_true", help="also list passing scenarios")
     return parser

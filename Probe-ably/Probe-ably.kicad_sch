@@ -18560,7 +18560,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "4.7uF"
 			(at 101.092 94.615 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18571,7 +18571,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 99.06 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -18603,7 +18603,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923"
+		(property "LCSC" "C1779"
 			(at 99.06 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -18614,7 +18614,7 @@
 				)
 			)
 		)
-		(property "JLC" "0402"
+		(property "JLC" "0805"
 			(at 99.06 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -18625,7 +18625,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL05A105KA5NQNC"
+		(property "MFR.Part #" "CL21A475KAQNNNE"
 			(at 99.06 92.71 0)
 			(hide yes)
 			(show_name no)
