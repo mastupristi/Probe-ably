@@ -1,0 +1,93 @@
+"""The model must pass the real design and fail each deliberately broken variant."""
+
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Callable
+
+import pytest
+
+from board_model.cli import check
+from board_model.netlist import Netlist, PinRef, mark_dnp, rewire
+from board_model.ocd import parse_cfg
+from board_model.scenarios import Result
+from board_model.simulate import Severity
+
+
+def failures(netlist: Netlist, cfg_text: str, severity: Severity = Severity.FAIL) -> list[Result]:
+    return [r for r in check(netlist, parse_cfg(cfg_text)) if r.severity is severity]
+
+
+def test_real_design_has_no_failures(netlist: Netlist, cfg_text: str) -> None:
+    assert failures(netlist, cfg_text) == []
+
+
+def test_real_design_has_no_warnings(netlist: Netlist, cfg_text: str) -> None:
+    assert failures(netlist, cfg_text, Severity.WARN) == []
+
+
+def _with_value(n: Netlist, ref: str, value: str) -> Netlist:
+    comp = dataclasses.replace(n.components[ref], value=value)
+    return dataclasses.replace(n, components={**n.components, ref: comp})
+
+
+@pytest.mark.parametrize(
+    "variant",
+    [
+        pytest.param(lambda n: mark_dnp(n, "R38"), id="R38 (FT_TDI pull-down) not fitted"),
+        pytest.param(lambda n: _with_value(n, "R38", "100k"), id="R38 100k: divider with the FT pull-up"),
+    ],
+)
+def test_weak_or_missing_ft_pull_down_warns(
+    netlist: Netlist, cfg_text: str, variant: Callable[[Netlist], Netlist]
+) -> None:
+    """A disabled channel input left floating or between thresholds is a warning."""
+    assert failures(variant(netlist), cfg_text, Severity.WARN)
+
+
+def _swap_oe_lines(n: Netlist) -> Netlist:
+    n = rewire(n, PinRef("U6", "14"), "/NOE_SWD")
+    return rewire(n, PinRef("U6", "15"), "/NOE_JTAG")
+
+
+def _swap_selector_inputs(n: Netlist) -> Netlist:
+    n = rewire(n, PinRef("U7", "1"), "/TDO_A")
+    return rewire(n, PinRef("U7", "3"), "/SWDIO_RD_A")
+
+
+NETLIST_MUTATIONS: dict[str, Callable[[Netlist], Netlist]] = {
+    "U6 nOE_SWD and nOE_JTAG swapped": _swap_oe_lines,
+    "U6 2DIR tied to GND": lambda n: rewire(n, PinRef("U6", "3"), "GND"),
+    "U5 1DIR tied to GND": lambda n: rewire(n, PinRef("U5", "2"), "GND"),
+    "U7 B1 and B2 swapped": _swap_selector_inputs,
+    "R33 (nOE_JTAG pull-up) not fitted": lambda n: mark_dnp(n, "R33"),
+    "R29 (Q1 gate pull-down) not fitted": lambda n: mark_dnp(n, "R29"),
+    "J3 pin 4 on the TDO net": lambda n: rewire(n, PinRef("J3", "4"), "/T_TDO"),
+    "U5 VCCB on +3V3 instead of VTref": lambda n: rewire(n, PinRef("U5", "16"), "+3V3"),
+    "U6 VCCB on +3V3 instead of VTref": lambda n: rewire(n, PinRef("U6", "16"), "+3V3"),
+    "R36 (nRESET pull-up) to +3V3 instead of VTref": lambda n: rewire(n, PinRef("R36", "1"), "+3V3"),
+    "U6 TDI and TMS outputs swapped": lambda n: rewire(
+        rewire(n, PinRef("U6", "11"), "/TMS_B"), PinRef("U6", "10"), "/TDI_B"
+    ),
+}
+
+CFG_MUTATIONS: dict[str, tuple[str, str]] = {
+    "ADBUS2 (TDO) set as output in layout_init": ("layout_init 0x0c48 0x0eeb", "layout_init 0x0c48 0x0eef"),
+    "SWDIO write enabled in layout_init": ("layout_init 0x0c48 0x0eeb", "layout_init 0x0c08 0x0eeb"),
+    "nSRST without -oe": ("nSRST -ndata 0x0020 -oe 0x0020", "nSRST -ndata 0x0020"),
+    "SWD_EN with inverted polarity": ("SWD_EN -data 0x0080", "SWD_EN -ndata 0x0080"),
+    "LED_USER on the activity LED pin": ("LED_USER -ndata 0x0400", "LED_USER -ndata 0x0800"),
+    "nSRST on ADBUS4": ("nSRST -ndata 0x0020 -oe 0x0020", "nSRST -ndata 0x0010 -oe 0x0010"),
+}
+
+
+@pytest.mark.parametrize("name", NETLIST_MUTATIONS)
+def test_netlist_mutation_is_caught(netlist: Netlist, cfg_text: str, name: str) -> None:
+    assert failures(NETLIST_MUTATIONS[name](netlist), cfg_text), name
+
+
+@pytest.mark.parametrize("name", CFG_MUTATIONS)
+def test_cfg_mutation_is_caught(netlist: Netlist, cfg_text: str, name: str) -> None:
+    old, new = CFG_MUTATIONS[name]
+    assert old in cfg_text, f"mutation {name!r} no longer matches the cfg"
+    assert failures(netlist, cfg_text.replace(old, new)), name

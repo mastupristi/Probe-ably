@@ -12,3 +12,7 @@ _autosave-*
 # Autorouter
 *.dsn
 *.ses
+
+# Python tools
+__pycache__/
+.pytest_cache/
