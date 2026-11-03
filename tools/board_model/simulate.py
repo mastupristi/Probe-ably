@@ -19,8 +19,8 @@ from board_model.circuit import Logic, NodeState, Source, Strength, Thresholds, 
 SERIES_MAX_OHM = 1000.0  # at or below: the resistor joins its two nets into one node
 FT_VCCIO_V = 3.3
 VCC_MIN_V = 1.2  # SN74AVC4T245 Table 5.3, minimum VCCA and VCCB
-NMOS_VTH_MIN_V = 0.8  # BSS138 onsemi, VGS(th) at 1 mA, minimum
-NMOS_VTH_MAX_V = 1.5  # ... maximum
+NMOS_VTH_MIN_V = 0.8  # BSS138 hongjiacheng C7420339, VGS(th) at 250 uA, minimum (onsemi: 0.8 V at 1 mA)
+NMOS_VTH_MAX_V = 1.6  # ... maximum (onsemi: 1.5 V)
 _MAX_PASSES = 12
 _TARGET = "target"
 

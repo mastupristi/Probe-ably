@@ -26,7 +26,7 @@ _AVC_HALVES = {
 }
 # TI SN74LVC1G3157 datasheet (SCES424), Table 4-1, DBV package
 _SWITCH_PINS = {"b2": "1", "b1": "3", "a": "4", "vcc": "5", "s": "6"}
-# onsemi BSS138 page 1 (BSS138/D)
+# BSS138 page 1, same for hongjiacheng (LCSC C7420339) and onsemi (BSS138/D)
 _NMOS_PINS = {"gate": "1", "source": "2", "drain": "3"}
 
 _FT_GPIO = re.compile(r"^A([DC])BUS([0-7])(?:_|$)")
