@@ -31,18 +31,18 @@ USB_VBUS_MIN_V, USB_VBUS_MAX_V = 4.40, 5.25
 USB_SUSPEND_MA = 2.5
 FTDI_SUSPEND_NO_WAKEUP_MA = 0.5
 
-# TLV755P (TI TLV755P datasheet, LCSC C2861750): 500 mA; dropout 238 mV max at
-# 500 mA for 3.3 V; COUT 1-200 uF (0.47 uF minimum for stability, 7.1.1); CIN >= 1 uF
-# after a 50 % DC-bias derating (7.1.1); RthJA 100.2 C/W (WSON, 5.4); TJ 125 C;
-# ground current 33 uA max (85 C).
-LDO_MAX_MA = 500.0
-LDO_DROPOUT_V = 0.238
-LDO_COUT_UF = (1.0, 200.0)
+# TLV76733 (TI TLV767 datasheet, DRV package): 1 A; dropout 1.4 V max at 1 A
+# (DRV, 6.5), CMOS pass element so it scales with the current (8.3.2: RDS(ON) = VDO / IRATED);
+# COUT 1-220 uF, 2.2 uF nominal (6.3); CIN 1 uF (6.3); RthJA 77.7 C/W (DRV, 6.4); TJ 125 C;
+# quiescent current, fixed output, 60 uA typical, 95 uA max (6.5).
+LDO_MAX_MA = 1000.0
+LDO_DROPOUT_OHM = 1.4  # 1.4 V / 1 A, maximum
+LDO_COUT_UF = (1.0, 220.0)
 LDO_CIN_MIN_UF = 1.0
 CERAMIC_DERATING = 0.5
-LDO_RTHJA_C_PER_W = 100.2
+LDO_RTHJA_C_PER_W = 77.7
 LDO_TJ_MAX_C = 125.0
-LDO_IGND_MA = 0.033
+LDO_IGND_MA = 0.095
 AMBIENT_C = 50.0  # inside a small enclosure, assumption
 
 EEPROM_CONF = Path(__file__).resolve().parents[1] / "eeprom_image" / "probe-ably.conf"
@@ -63,11 +63,11 @@ FIXED_LOADS = (
     Load("FT2232H PHY + PLL", 30.0, 60.0, "DS_FT2232H Table 5.4: Iccphy 30 typ, 60 max"),
     Load("FT2232H I/O switching", 1.3, 4.0, "4 lines x 10 pF x 3.3 V x 10 MHz; max at 30 MHz"),
     Load("SN74AVC4T245 x2, A side", 2.0, 6.0, "CpdA 15 pF x 4 channels x 3.3 V x 10 MHz; max at 30 MHz"),
-    Load("93LC56B, 1G3157, LDO ground", 0.04, 0.54, "93LC56 ICC standby 1 uA, read 0.5 mA; LDO IGND 33 uA"),
+    Load("93LC56B, 1G3157, LDO ground", 0.06, 0.6, "93LC56 ICC standby 1 uA, read 0.5 mA; TLV767 IQ 60 uA typ, 95 max"),
 )
 SUSPEND_FIXED = (
     Load("FT2232H in suspend", 0.5, 0.55, "DS_FT2232H Table 5.2 Icc1s 500 uA, Table 5.4 PHY 10-50 uA"),
-    Load("LDO, translators, EEPROM, switch", 0.05, 0.07, "IGND 33 uA, ICCA+ICCB 16 uA x2, 1 uA"),
+    Load("LDO, translators, EEPROM, switch", 0.09, 0.13, "TLV767 IQ 60 uA typ, 95 max; ICCA+ICCB 16 uA x2, 1 uA"),
 )
 
 
@@ -119,7 +119,7 @@ def build_report(netlist: Netlist, board: Board, idle: Stimulus, worst: list[Sti
         ldo_output_uf=capacitance_uf(netlist, LDO_OUTPUT_NETS),
         declared_ma=_declared_max_power_ma(),
         ldo_tj_max_c=AMBIENT_C + LDO_RTHJA_C_PER_W * dissipation_w,
-        ldo_headroom_v=USB_VBUS_MIN_V - RAIL_V - LDO_DROPOUT_V,
+        ldo_headroom_v=USB_VBUS_MIN_V - RAIL_V - LDO_DROPOUT_OHM * total_max * 1e-3,
         target_load_ma=_target_load_ma(idle_eval, board, idle.vtref_v),
     )
 
@@ -183,6 +183,8 @@ def _resistor_and_led_ma(netlist: Netlist, board: Board, ev: Evaluation) -> floa
     total = 0.0
     for r in board.resistors:
         nets = {r.net_a, r.net_b}
+        if len(nets) == 1:
+            continue  # both ends on one net: no current
         if "+3V3" in nets:
             other = (nets - {"+3V3"}).pop()
             volts = _volts(ev, other)
@@ -231,13 +233,15 @@ def _target_load_ma(ev: Evaluation, board: Board, vtref: float) -> float:
     total = 0.016 * 2  # SN74AVC4T245 ICCB 8 uA each, static
     for r in board.resistors:
         nets = {r.net_a, r.net_b}
+        if len(nets) == 1:
+            continue
         if "/VTREF" in nets and "GND" in nets:
-            total += vtref / r.ohm * 1e3
+            total += vtref / max(r.ohm, 1.0) * 1e3
         elif "/VTREF" in nets:
             other = (nets - {"/VTREF"}).pop()
             volts = _volts(ev, other)
             if volts is not None:
-                total += max(0.0, vtref - volts) / r.ohm * 1e3
+                total += max(0.0, vtref - volts) / max(r.ohm, 1.0) * 1e3
     return total
 
 

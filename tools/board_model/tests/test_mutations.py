@@ -81,6 +81,19 @@ NETLIST_MUTATIONS: dict[str, Callable[[Netlist], Netlist]] = {
     "U6 TDI and TMS outputs swapped": lambda n: rewire(
         rewire(n, PinRef("U6", "11"), "/TMS_B"), PinRef("U6", "10"), "/TDI_B"
     ),
+    # found by the systematic scan (board_model.mutation_scan), 2026-11-04
+    "J3 pin 6 (TDO) open": lambda n: rewire(n, PinRef("J3", "6"), "/__open"),
+    "U6 2DIR on FT_TMS, 2A2 on +3V3 (conflict only with TMS low)": lambda n: rewire(
+        rewire(n, PinRef("U6", "3"), "/FT_TMS"), PinRef("U6", "7"), "+3V3"
+    ),
+    "U6 VCCA on FT_TMS": lambda n: rewire(rewire(n, PinRef("U6", "1"), "/FT_TMS"), PinRef("U6", "7"), "+3V3"),
+    "FT2232H VCCIO pin 20 on GND": lambda n: rewire(n, PinRef("U4", "20"), "GND"),
+    "FT2232H D+ and D- swapped": lambda n: rewire(rewire(n, PinRef("U4", "7"), "/USB_D+"), PinRef("U4", "8"), "/USB_D-"),
+    "FT2232H REF resistor 1k2": lambda n: _with_value(n, "R9", "1k2"),
+    "EEPROM DI and CLK swapped": lambda n: rewire(rewire(n, PinRef("U3", "3"), "/EECLK"), PinRef("U3", "4"), "/EEDATA"),
+    "USB-C CC2 without Rd": lambda n: mark_dnp(n, "R2"),
+    "J2 VTref and GND swapped": lambda n: rewire(rewire(n, PinRef("J2", "1"), "GND"), PinRef("J2", "3"), "/T_VTREF"),
+    "T_TCK without ESD channel": lambda n: rewire(n, PinRef("U8", "1"), "GND"),
 }
 
 CFG_MUTATIONS: dict[str, tuple[str, str]] = {
@@ -91,12 +104,25 @@ CFG_MUTATIONS: dict[str, tuple[str, str]] = {
     "LED_USER on the activity LED pin": ("LED_USER -ndata 0x0400", "LED_USER -ndata 0x0800"),
     "nSRST on ADBUS4": ("nSRST -ndata 0x0020 -oe 0x0020", "nSRST -ndata 0x0010 -oe 0x0010"),
     "adapter speed 15 MHz, beyond the timing budget": ("adapter speed 5000", "adapter speed 15000"),
+    "LED mask also on ADBUS5 (reset with every blink)": ("LED -ndata 0x0800", "LED -ndata 0x0820"),
+    "SWDIO_OE mask also on TMS": ("SWDIO_OE -ndata 0x0040", "SWDIO_OE -ndata 0x0048"),
+    "TCK starts high (AN_129: low)": ("layout_init 0x0c48 0x0eeb", "layout_init 0x0c49 0x0eeb"),
 }
 
 
 @pytest.mark.parametrize("name", NETLIST_MUTATIONS)
 def test_netlist_mutation_is_caught(netlist: Netlist, cfg_text: str, name: str) -> None:
     assert failures(NETLIST_MUTATIONS[name](netlist), cfg_text), name
+
+
+def test_series_resistors_enter_the_timing_budget(netlist: Netlist, cfg_text: str) -> None:
+    """1 k in series instead of 100 ohm, at 6 MHz: within budget (6.7 MHz) only with 100 ohm (5.9 MHz)."""
+    fast = cfg_text.replace("adapter speed 5000", "adapter speed 6000")
+    assert not failures(netlist, fast)
+    slow = netlist
+    for ref in ("R15", "R16", "R17", "R18", "R19", "R20"):
+        slow = _with_value(slow, ref, "1k")
+    assert failures(slow, fast)
 
 
 @pytest.mark.parametrize("name", CFG_MUTATIONS)

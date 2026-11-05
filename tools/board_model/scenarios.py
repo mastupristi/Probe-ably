@@ -251,6 +251,7 @@ def _leds(netlist: Netlist, cfg: AdapterConfig) -> Iterator[Scenario]:
                 (
                     _expect(FtEnd(bit), Logic.LOW if on else Logic.HIGH),
                     _led_cathode_on(FtEnd(bit)),
+                    _expect(TargetEnd(NRESET), Logic.HIGH),  # a LED never moves the reset
                 ),
             )
 
@@ -352,18 +353,27 @@ def follows(source: Endpoint, destination: Endpoint) -> Check:
 
     def check(ctx: Context) -> list[str]:
         failures = []
-        for high in (False, True):
-            stimulus = _drive(ctx, source, high)
-            if isinstance(stimulus, str):
-                return [stimulus]
-            evaluation = evaluate(ctx.board, stimulus)
-            failures += overvoltage(Context(ctx.board, ctx.netlist, stimulus), evaluation)
-            expected = Logic.HIGH if high else Logic.LOW
-            for net, level in _levels(ctx, evaluation, destination):
-                if level is not expected:
-                    failures.append(
-                        f"{source} -> {destination}: source {expected.value}, {net} is {level.value}"
-                    )
+        # A target-side source is driven through each connector in turn: J2 and J3
+        # are separate paths, a fault on one must not hide behind the other.
+        via = CONNECTORS if isinstance(source, TargetEnd) else (None,)
+        for connector in via:
+            label = f"{source} ({connector})" if connector else str(source)
+            for high in (False, True):
+                stimulus = _drive(ctx, source, high, connector)
+                if isinstance(stimulus, str):
+                    return [stimulus]
+                evaluation = evaluate(ctx.board, stimulus)
+                failures += overvoltage(Context(ctx.board, ctx.netlist, stimulus), evaluation)
+                # conflicts and undefined inputs that appear only with the source at this level
+                failures += [
+                    f"{label} at {int(high)}: {i.message}" for i in evaluation.issues if i.severity is Severity.FAIL
+                ]
+                expected = Logic.HIGH if high else Logic.LOW
+                for net, level in _levels(ctx, evaluation, destination):
+                    if level is not expected:
+                        failures.append(
+                            f"{label} -> {destination}: source {expected.value}, {net} is {level.value}"
+                        )
         return failures
 
     return check
@@ -413,20 +423,22 @@ def _led_cathode_on(endpoint: FtEnd) -> Check:
     return check
 
 
-def _drive(ctx: Context, source: Endpoint, high: bool) -> Stimulus | str:
+def _drive(ctx: Context, source: Endpoint, high: bool, connector: str | None = None) -> Stimulus | str:
     stim = ctx.stimulus
     if isinstance(source, FtEnd):
         pin = stim.ft_pins.get(source.bit)
         if pin is None or not pin.output:
             return f"{source} is not an output in this state"
         return dataclasses.replace(stim, ft_pins={**stim.ft_pins, source.bit: FtPin(True, high)})
-    net = _target_net(ctx.netlist, source.pin)
+    net = ctx.netlist.net_of(connector or CONNECTORS[0], source.pin)
     return dataclasses.replace(stim, target_drives={**stim.target_drives, net: high})
 
 
 def _levels(ctx: Context, evaluation: Evaluation, endpoint: Endpoint) -> list[tuple[str, Logic]]:
     if isinstance(endpoint, FtEnd):
-        net = ctx.board.ft_gpio[endpoint.bit]
+        net = ctx.board.ft_gpio.get(endpoint.bit)
+        if net is None:  # the MPSSE pin is not connected to anything
+            return [(f"{endpoint} (not connected)", Logic.FLOATING)]
         return [(net, FT_THRESHOLDS.classify(evaluation.states[net].volts))]
     thresholds = _target_thresholds(ctx.stimulus.vtref_v)
     nets = [ctx.netlist.net_of(ref, endpoint.pin) for ref in CONNECTORS]

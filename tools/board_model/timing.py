@@ -58,11 +58,11 @@ def avc_tpd_ns(vccb_v: float) -> tuple[float, float]:
     raise ValueError(f"VCCB {vccb_v} V outside the SN74AVC4T245 range")
 
 
-def budget(vtref_v: float, sampling: Sampling, a: Assumptions) -> Budget:
+def budget(vtref_v: float, sampling: Sampling, a: Assumptions, series_ohm: float = SERIES_OHM) -> Budget:
     to_target_ns, to_probe_ns = avc_tpd_ns(vtref_v)
     flight_ns = a.cable_m * a.cable_ns_per_m
-    rc_out_ns = math.log(2) * SERIES_OHM * a.target_pin_pf * 1e-3
-    rc_back_ns = math.log(2) * SERIES_OHM * a.probe_input_pf * 1e-3
+    rc_out_ns = math.log(2) * series_ohm * a.target_pin_pf * 1e-3
+    rc_back_ns = math.log(2) * series_ohm * a.probe_input_pf * 1e-3
     loop_ns = (
         to_target_ns + flight_ns + rc_out_ns
         + a.target_output_delay_ns
@@ -84,11 +84,13 @@ SPEED_CHECK = Assumptions(cable_m=0.30, target_output_delay_ns=50.0)
 SPEED_CHECK_VTREF_V = 1.8
 
 
-def speed_problem(speed_khz: int | None) -> str | None:
-    """Why the cfg speed is unsafe in the conservative case, or None if it is safe."""
+def speed_problem(speed_khz: int | None, series_ohm: float = SERIES_OHM) -> str | None:
+    """Why the cfg speed is unsafe in the conservative case, or None if it is safe.
+
+    series_ohm: the series resistors actually in the netlist (rules.series_ohm)."""
     if speed_khz is None:
         return "no 'adapter speed' in the cfg"
-    limit = budget(SPEED_CHECK_VTREF_V, Sampling.JTAG_RISING, SPEED_CHECK)
+    limit = budget(SPEED_CHECK_VTREF_V, Sampling.JTAG_RISING, SPEED_CHECK, series_ohm)
     if speed_khz * 1e3 > limit.max_tck_hz:
         return (
             f"adapter speed {speed_khz} kHz above {limit.max_tck_hz / 1e3:.0f} kHz, the JTAG limit with "

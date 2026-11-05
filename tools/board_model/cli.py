@@ -56,13 +56,20 @@ def main(argv: Sequence[str] | None = None) -> int:
 def check(netlist: Netlist, cfg: AdapterConfig) -> list[Result]:
     board = build_board(netlist)
     results = [result for scenario in all_scenarios(netlist, cfg) for result in run(board, netlist, scenario)]
-    problem = speed_problem(cfg.speed_khz)
+    from board_model import rules
+    problem = speed_problem(cfg.speed_khz, rules.series_ohm(netlist))
     timing = Result("TCK speed vs timing budget", Severity.FAIL if problem else None, problem or "within budget")
     found = power.problems(power_report(netlist, cfg))
     power_results = [Result("power budget and USB limits", s, m) for s, m in found] or [
         Result("power budget and USB limits", None, "within limits")
     ]
-    return [*results, timing, *power_results]
+    rule_results = [Result(rules.SCENARIO, Severity.FAIL, m) for m in rules.check_connections(netlist)] or [
+        Result(rules.SCENARIO, None, "all rules hold")
+    ]
+    mask_results = [Result(rules.CFG_SCENARIO, Severity.FAIL, m) for m in rules.check_cfg_masks(cfg, netlist)] or [
+        Result(rules.CFG_SCENARIO, None, "one bit per mask, AN_129 start state")
+    ]
+    return [*results, timing, *power_results, *rule_results, *mask_results]
 
 
 def power_report(netlist: Netlist, cfg: AdapterConfig) -> power.PowerReport:

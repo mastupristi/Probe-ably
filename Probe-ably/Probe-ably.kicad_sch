@@ -6083,17 +6083,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:TLV75533PDRV"
-			(pin_names
-				(offset 0.254)
-			)
+		(symbol "Regulator_Linear:TLV76733DRVx"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -3.81 5.715 0)
+				(at 0 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -6102,31 +6099,18 @@
 					)
 				)
 			)
-			(property "Value" "TLV75533PDRV"
-				(at 0 5.715 0)
+			(property "Value" "TLV76733DRVx"
+				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
-			(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
-				(at 0 8.255 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-				)
-			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tlv755p.pdf"
-				(at 0 1.27 0)
+			(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_ThermalVias"
+				(at 0 11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -6136,7 +6120,18 @@
 					)
 				)
 			)
-			(property "Description" "500mA Low Dropout Voltage Regulator, Fixed Output 3.3V, WSON6"
+			(property "Datasheet" "www.ti.com/lit/gpn/TLV767"
+				(at -1.27 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "1A Precision Linear Voltage Regulator, with enable pin, Fixed Output 3.3V, WSON6"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6147,7 +6142,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "LDO Regulator Fixed Positive"
+			(property "ki_keywords" "1A Precision Linear Voltage Regulator"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6158,7 +6153,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "WSON*1EP*2x2mm*P0.65mm*"
+			(property "ki_fp_filters" "WSON*1EP*2x2mm*P0.65*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6169,10 +6164,10 @@
 					)
 				)
 			)
-			(symbol "TLV75533PDRV_0_1"
+			(symbol "TLV76733DRVx_0_1"
 				(rectangle
-					(start -5.08 4.445)
-					(end 5.08 -5.08)
+					(start -5.08 -5.08)
+					(end 5.08 5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -6182,7 +6177,7 @@
 					)
 				)
 			)
-			(symbol "TLV75533PDRV_1_1"
+			(symbol "TLV76733DRVx_1_1"
 				(pin power_out line
 					(at 7.62 2.54 180)
 					(length 2.54)
@@ -6201,11 +6196,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at 5.08 0 180)
+				(pin input line
+					(at 7.62 0 180)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "SNS"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6256,11 +6250,11 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at 5.08 -2.54 180)
+				(pin passive line
+					(at 0 -7.62 90)
 					(length 2.54)
 					(hide yes)
-					(name "NC"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6294,10 +6288,9 @@
 					)
 				)
 				(pin passive line
-					(at 0 -7.62 90)
+					(at -2.54 -7.62 90)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "PAD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8002,6 +7995,38 @@
 	(no_connect
 		(at 195.58 162.56)
 		(uuid "f2b59cdb-a235-433d-938f-19e338a9d1c5")
+	)
+	(wire
+		(pts
+			(xy 121.92 92.71) (xy 121.92 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d38125a1-e09e-4fa4-8563-e0445ae36e68")
+	)
+	(wire
+		(pts
+			(xy 111.76 100.33) (xy 114.3 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94c33229-7aac-4311-bf5b-06e3430d1317")
+	)
+	(junction
+		(at 121.92 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e25bfd21-8328-4101-93a9-c4432d3e1b66")
+	)
+	(junction
+		(at 114.3 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0819d46f-5563-4208-9a74-38412406f797")
 	)
 	(wire
 		(pts
@@ -18870,7 +18895,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 232.41 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -18902,7 +18927,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23733"
+		(property "LCSC" "C1779"
 			(at 232.41 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -18913,7 +18938,7 @@
 				)
 			)
 		)
-		(property "JLC" "0402"
+		(property "JLC" "0805"
 			(at 232.41 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -18924,7 +18949,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL05A475MP5NRNC"
+		(property "MFR.Part #" "CL21A475KAQNNNE"
 			(at 232.41 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -20459,7 +20484,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:TLV75533PDRV")
+		(lib_id "Regulator_Linear:TLV76733DRVx")
 		(at 114.3 92.71 0)
 		(unit 1)
 		(body_style 1)
@@ -20479,7 +20504,7 @@
 				)
 			)
 		)
-		(property "Value" "TLV75533PDRVR"
+		(property "Value" "TLV76733DRVR"
 			(at 105 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20521,7 +20546,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2861750"
+		(property "LCSC" "C2848334"
 			(at 114.3 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -20532,7 +20557,7 @@
 				)
 			)
 		)
-		(property "JLC" "WSON-6-EP"
+		(property "JLC" "WSON-6"
 			(at 114.3 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -20543,7 +20568,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "TLV75533PDRVR"
+		(property "MFR.Part #" "TLV76733DRVR"
 			(at 114.3 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -24259,7 +24284,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 205.74 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -24291,7 +24316,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19666"
+		(property "LCSC" "C1779"
 			(at 205.74 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -24302,7 +24327,7 @@
 				)
 			)
 		)
-		(property "JLC" "0603"
+		(property "JLC" "0805"
 			(at 205.74 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -24313,7 +24338,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL10A475KO8NNNC"
+		(property "MFR.Part #" "CL21A475KAQNNNE"
 			(at 205.74 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -28119,7 +28144,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 214.63 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -28151,7 +28176,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23733"
+		(property "LCSC" "C1779"
 			(at 214.63 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -28162,7 +28187,7 @@
 				)
 			)
 		)
-		(property "JLC" "0402"
+		(property "JLC" "0805"
 			(at 214.63 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -28173,7 +28198,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL05A475MP5NRNC"
+		(property "MFR.Part #" "CL21A475KAQNNNE"
 			(at 214.63 38.1 0)
 			(hide yes)
 			(show_name no)
