@@ -64,15 +64,17 @@ class Session:
 
 SESSIONS = (
     Session(
-        "JTAG, reset push-pull, user LED",
+        "JTAG, reset push-pull, user LEDs",
         False,
         (
             "transport select jtag",
             "init",
             "adapter assert srst",
             "adapter deassert srst",
-            "ftdi set_signal LED_USER 1",
-            "ftdi set_signal LED_USER 0",
+            "ftdi set_signal LED_USER1 1",
+            "ftdi set_signal LED_USER1 0",
+            "ftdi set_signal LED_USER2 1",
+            "ftdi set_signal LED_USER2 0",
         ),
     ),
     Session(
@@ -230,7 +232,8 @@ def _predictions(cfg: AdapterConfig) -> Iterator[tuple[str, str, Gpio]]:
     jtag = ocd.initial_gpio(cfg, swd=False)
     yield SESSIONS[0].name, "JTAG after init", jtag
     yield SESSIONS[0].name, "reset asserted", ocd.reset(jtag, cfg, asserted=True)
-    yield SESSIONS[0].name, "user LED on", ocd.set_named(jtag, cfg, "LED_USER", Level.HIGH)
+    yield SESSIONS[0].name, "user LED 1 on", ocd.set_named(jtag, cfg, "LED_USER1", Level.HIGH)
+    yield SESSIONS[0].name, "user LED 2 on", ocd.set_named(jtag, cfg, "LED_USER2", Level.HIGH)
     open_drain = ocd.with_srst_type(cfg, SrstType.OPEN_DRAIN)
     asserted = ocd.reset(jtag, open_drain, asserted=True)
     yield SESSIONS[1].name, "reset released, open-drain", ocd.reset(asserted, open_drain, asserted=False)

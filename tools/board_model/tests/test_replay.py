@@ -62,7 +62,7 @@ def test_real_openocd_states_pass_on_the_real_design(netlist: Netlist) -> None:
 @needs_tools
 def test_replay_catches_swdio_write_enabled_at_init(netlist: Netlist, cfg_text: str, tmp_path: Path) -> None:
     broken = tmp_path / "broken.cfg"
-    broken.write_text(cfg_text.replace("layout_init 0x0c48 0x0eeb", "layout_init 0x0c08 0x0eeb"), encoding="utf-8")
+    broken.write_text(cfg_text.replace("layout_init 0x2c48 0x2eeb", "layout_init 0x2c08 0x2eeb"), encoding="utf-8")
     assert any("outputs drive the node" in f for f in _replay_failures(netlist, broken))
 
 

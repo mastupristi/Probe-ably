@@ -46,7 +46,7 @@ LDO_IGND_MA = 0.095
 AMBIENT_C = 50.0  # inside a small enclosure, assumption
 
 EEPROM_CONF = Path(__file__).resolve().parents[1] / "eeprom_image" / "probe-ably.conf"
-LED_VF_V = {"KT-0805G": 2.0, "NCD0805R1": 1.9}  # green, red: typical, assumed
+LED_VF_V = {"KT-0805G": 2.0, "NCD0805R1": 1.9, "KT-0805Y": 2.0}  # green, red, yellow: typical, assumed
 
 
 @dataclass(frozen=True, slots=True)

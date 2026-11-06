@@ -97,16 +97,17 @@ NETLIST_MUTATIONS: dict[str, Callable[[Netlist], Netlist]] = {
 }
 
 CFG_MUTATIONS: dict[str, tuple[str, str]] = {
-    "ADBUS2 (TDO) set as output in layout_init": ("layout_init 0x0c48 0x0eeb", "layout_init 0x0c48 0x0eef"),
-    "SWDIO write enabled in layout_init": ("layout_init 0x0c48 0x0eeb", "layout_init 0x0c08 0x0eeb"),
+    "ADBUS2 (TDO) set as output in layout_init": ("layout_init 0x2c48 0x2eeb", "layout_init 0x2c48 0x2eef"),
+    "SWDIO write enabled in layout_init": ("layout_init 0x2c48 0x2eeb", "layout_init 0x2c08 0x2eeb"),
     "nSRST without -oe": ("nSRST -ndata 0x0020 -oe 0x0020", "nSRST -ndata 0x0020"),
     "SWD_EN with inverted polarity": ("SWD_EN -data 0x0080", "SWD_EN -ndata 0x0080"),
-    "LED_USER on the activity LED pin": ("LED_USER -ndata 0x0400", "LED_USER -ndata 0x0800"),
+    "LED_USER1 on the activity LED pin": ("LED_USER1 -ndata 0x0400", "LED_USER1 -ndata 0x0800"),
+    "LED_USER2 on ACBUS4, not connected": ("LED_USER2 -ndata 0x2000", "LED_USER2 -ndata 0x1000"),
     "nSRST on ADBUS4": ("nSRST -ndata 0x0020 -oe 0x0020", "nSRST -ndata 0x0010 -oe 0x0010"),
     "adapter speed 15 MHz, beyond the timing budget": ("adapter speed 5000", "adapter speed 15000"),
     "LED mask also on ADBUS5 (reset with every blink)": ("LED -ndata 0x0800", "LED -ndata 0x0820"),
     "SWDIO_OE mask also on TMS": ("SWDIO_OE -ndata 0x0040", "SWDIO_OE -ndata 0x0048"),
-    "TCK starts high (AN_129: low)": ("layout_init 0x0c48 0x0eeb", "layout_init 0x0c49 0x0eeb"),
+    "TCK starts high (AN_129: low)": ("layout_init 0x2c48 0x2eeb", "layout_init 0x2c49 0x2eeb"),
 }
 
 

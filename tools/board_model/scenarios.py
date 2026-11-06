@@ -23,8 +23,8 @@ CONNECTORS = ("J2", "J3")  # in parallel
 
 # MPSSE pins, FT2232H datasheet section 3.1.2
 TCK, TDI_DO, TDO_DI, TMS = 0, 1, 2, 3
-# User LED on ACBUS2, activity LED on ACBUS3
-LED_USER_BIT, LED_ACT_BIT = 10, 11
+# User LEDs on ACBUS2 and ACBUS5, activity LED on ACBUS3
+LED_USER1_BIT, LED_ACT_BIT, LED_USER2_BIT = 10, 11, 13
 
 # Arm Cortex debug connector pins, same on the 10- and 20-pin headers
 SWDIO_TMS, SWCLK_TCK, SWO_TDO, TDI, NRESET = "2", "4", "6", "8", "10"
@@ -238,7 +238,7 @@ def _reset(netlist: Netlist, cfg: AdapterConfig, vtref: float) -> Iterator[Scena
 
 
 def _leds(netlist: Netlist, cfg: AdapterConfig) -> Iterator[Scenario]:
-    for signal, bit in (("LED_USER", LED_USER_BIT), ("LED", LED_ACT_BIT)):
+    for signal, bit in (("LED_USER1", LED_USER1_BIT), ("LED_USER2", LED_USER2_BIT), ("LED", LED_ACT_BIT)):
         for on in (True, False):
             level = Level.HIGH if on else Level.LOW
 
