@@ -8,6 +8,8 @@ _autosave-*
 \#auto_saved_files\#
 *.bak
 *-bak
+# Schematic PDF exported by hand from KiCad
+/Probe-ably/Probe-ably.pdf
 
 # Autorouter
 *.dsn
