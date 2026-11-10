@@ -36,6 +36,7 @@ EQUIV = [
     {"D-", "DM", "DN1", "DN2"},
     {"I/O1", "IO1"}, {"I/O2", "IO2"},
     {"SWDIO/TMS", "SWDCLK/TCK", "SWCLK/TCK"},
+    {"1", "IN/OUT"}, {"3", "OUT/IN"},   # crystal terminals (ECS Y1)
 ]
 
 

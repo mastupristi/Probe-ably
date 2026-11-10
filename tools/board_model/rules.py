@@ -39,6 +39,7 @@ class Parts:
     nmos: str
     tvs: tuple[str, ...]
     connectors: tuple[str, ...]
+    sense: str
 
 
 def _one(n: Netlist, part: str) -> str:
@@ -61,6 +62,7 @@ def find_parts(n: Netlist) -> Parts:
         nmos=_one(n, "BSS138"),
         tvs=tuple(n.refs_with_part("TPD4E02B04DQA")),
         connectors=(_one(n, "Conn_ARM_JTAG_SWD_10"), _one(n, "Conn_ARM_Cortex_Debug_ETM_20_Parallel")),
+        sense=_one(n, "MMBT3904"),
     )
 
 
@@ -212,13 +214,26 @@ def _rules(n: Netlist) -> Iterator[str]:
                           f"{ref} anode ({anode}) has no resistor to +3.3 V")
         yield from expect(cathode == gnd or cathode in ft_nets, f"{ref} cathode ({cathode}) neither on GND nor on an FT2232H pin")
 
-    # SWO option: BDBUS1 is channel B RXD (DS_FT2232H Table 3.x, UART mode), to the
-    # A side of target pin 6 through R11 (not fitted by default, so DNP parts count here)
+    # SWO on channel B: BDBUS1 is channel B RXD (DS_FT2232H Table 3.x, UART mode),
+    # to the A side of target pin 6 through R11 (fitted; a DNP R11 still counts here)
     swo = net(ft, "39")
     tdo_a = net(p.switch, "3")    # SN74LVC1G3157 B1: TDO path, selected in JTAG
     swo_links = [r for r, c in n.components.items() if r.startswith("R")
                  and set(n.pins_of(r).values()) == {swo, tdo_a} and parse_ohm(c.value) <= 1e3]
     yield from expect(bool(swo_links), f"{ft}.39 (BDBUS1, SWO input) on {swo}: no resistor to {tdo_a} [SWO on channel B]")
+    fitted = [r for r in swo_links if not n.components[r].dnp]
+    if fitted:
+        # BDBUS1 has an internal pull-up of 40-190 k (DS_FT2232H Table 5.3). With the
+        # translators disabled it must not lift TDO_A above the AVC VIL (0.8 V at VCCA 3.3 V,
+        # SN74AVC4T245 Table 5.3) against the pull-down; the link limits contention (>= 220 ohm).
+        r_link = parse_ohm(n.components[fitted[0]].value)
+        downs = [parse_ohm(n.components[r].value) for r in g.resistor_to(tdo_a, gnd)]
+        r_down = 1 / sum(1 / r for r in downs) if downs else float("inf")
+        v = 3.3 * r_down / (r_down + 40e3 + r_link) if downs else 3.3
+        yield from expect(v <= 0.8, f"{tdo_a}: with {fitted[0]} fitted the BDBUS1 pull-up (40 k min) lifts it to {v:.2f} V"
+                                    f" against {r_down / 1e3:.0f} k to GND (AVC VIL 0.8 V) [SWO link]")
+        yield from expect(r_link >= 220, f"{fitted[0]} {r_link:.0f} ohm: BDBUS1 configured as an output would fight"
+                                          f" the U5 output on {tdo_a} [SWO link: 1 k]")
 
     # Translators, TI SN74AVC4T245 Table 4-1: VCCA 1, VCCB 16, GND 8 and 9
     vtref = _vtref_chain(n, g, p)
@@ -232,6 +247,21 @@ def _rules(n: Netlist) -> Iterator[str]:
     yield from on(p.switch, ["2"], gnd, "GND", "SN74LVC1G3157 Table 4-1")
     # Reset MOSFET source on GND (BSS138: 1 G, 2 S, 3 D)
     yield from on(p.nmos, ["2"], gnd, "source", "BSS138 SOT-23 pinout")
+    # Target sense: NPN MMBT3904, SOT-23 pinout 1 B, 2 E, 3 C (hongjiacheng datasheet,
+    # EasyEDA symbol of C7420353). Base from VTref through a resistor with a resistor to GND
+    # (threshold), emitter on GND, collector on a channel A pin with a pull-up to +3.3 V.
+    q = p.sense
+    yield from on(q, ["2"], gnd, "emitter", "MMBT3904 SOT-23 pinout")
+    base, coll = net(q, "1"), net(q, "3")
+    yield from expect(any(o in vtref for _r, o in g.across(base, "R")),
+                      f"{q}.1 (base, {base}) has no resistor from the target VTref [target sense]")
+    yield from expect(bool(g.resistor_to(base, gnd)), f"{q}.1 (base, {base}) has no resistor to GND [target sense: threshold]")
+    ft_a = {n.net_of(ft, pin) for pin in ("16", "17", "18", "19", "21", "22", "23", "24",
+                                          "26", "27", "28", "29", "30", "32", "33", "34")}
+    yield from expect(coll in ft_a, f"{q}.3 (collector, {coll}) not on a channel A pin of {ft} [target sense]")
+    yield from expect(bool(g.resistor_to(coll, v33)), f"{q}.3 (collector, {coll}) has no pull-up to +3.3 V [target sense]")
+    yield from expect(base not in vtref, f"{q}.1 (base) directly on VTref {base}: no base resistor [target sense]")
+    yield from _sense_values(n, g, base, coll, vtref, gnd, v33, q)
     # Target ESD, TI TPD4E02B04 Table 4-1: GND 3 and 8
     for u in p.tvs:
         yield from on(u, ["3", "8"], gnd, "GND", "TPD4E02B04 Table 4-1")
@@ -258,6 +288,37 @@ def _rules(n: Netlist) -> Iterator[str]:
     for pin in ("1", "2", "4", "6", "8", "9", "10"):
         yield from expect(net(j10, pin) == net(j20, pin),
                           f"{j10}.{pin} and {j20}.{pin} on different nets ({net(j10, pin)}, {net(j20, pin)}): the connectors are in parallel")
+
+
+# Target sense limits. VBE 0.5-0.75 V over -40...+85 C at a few uA (estimate,
+# ngspice 2N3904 model); hFE 40 at 0.1 mA is the
+# MMBT3904 minimum of onsemi/JEDEC (the hongjiacheng sheet gives only 100 at 10 mA);
+# ACBUS6 internal pull-up 40 k minimum and VIL 0.8 V (DS_FT2232H Table 5.3).
+SENSE_VBE_MAX_V, SENSE_HFE_MIN, FT_RPU_MIN_OHM, FT_VIL_V = 0.75, 40.0, 40e3, 0.8
+VTREF_MIN_V, VTREF_MAX_V, SENSE_VTREF_LOAD_MAX_A = 1.65, 3.6, 100e-6
+
+
+def _sense_values(n: Netlist, g: _Graph, base: str, coll: str, vtref: set[str], gnd: str, v33: str,
+                  q: str) -> Iterator[str]:
+    def ohm(refs: list[str]) -> float | None:
+        return parse_ohm(n.components[refs[0]].value) if refs else None
+    rb = ohm([r for r, o in g.across(base, "R") if o in vtref])
+    rbe = ohm(g.resistor_to(base, gnd))
+    rc = ohm(g.resistor_to(coll, v33))
+    if rb is None or rbe is None or rc is None:
+        return
+    vth = SENSE_VBE_MAX_V * (1 + rb / rbe)
+    if vth > VTREF_MIN_V - 0.15:
+        yield f"{q}: sense threshold up to {vth:.2f} V, too close to VTref {VTREF_MIN_V} V [target sense]"
+    ib = (VTREF_MIN_V - SENSE_VBE_MAX_V) / rb - SENSE_VBE_MAX_V / rbe
+    pull = rc * FT_RPU_MIN_OHM / (rc + FT_RPU_MIN_OHM)
+    ic_need = (3.3 - FT_VIL_V) / pull
+    if ib * SENSE_HFE_MIN < ic_need:
+        yield (f"{q}: at VTref {VTREF_MIN_V} V the base current ({ib * 1e6:.1f} uA) cannot pull ACBUS"
+               f" below {FT_VIL_V} V against {pull / 1e3:.0f} k (needs {ic_need * 1e6:.0f} uA at hFE {SENSE_HFE_MIN:.0f}) [target sense]")
+    load = VTREF_MAX_V / rb
+    if load > SENSE_VTREF_LOAD_MAX_A:
+        yield f"{q}: sense loads VTref with up to {load * 1e6:.0f} uA (limit {SENSE_VTREF_LOAD_MAX_A * 1e6:.0f}) [target sense]"
 
 
 def _vtref_chain(n: Netlist, g: _Graph, p: Parts) -> set[str]:
@@ -290,7 +351,7 @@ def check_cfg_masks(cfg: AdapterConfig, n: Netlist) -> list[str]:
     board = build_board(n)
     failures = []
     for sig in cfg.signals.values():
-        for kind, mask in (("data", sig.data_mask), ("oe", sig.oe_mask)):
+        for kind, mask in (("data", sig.data_mask), ("oe", sig.oe_mask), ("input", sig.input_mask)):
             if mask == 0:
                 continue
             bits = [b for b in range(16) if mask >> b & 1]
@@ -300,6 +361,19 @@ def check_cfg_masks(cfg: AdapterConfig, n: Netlist) -> list[str]:
                 continue
             if bits[0] not in board.ft_gpio:
                 failures.append(f"{sig.name} -{kind} 0x{mask:04x}: {gpio_name(bits[0])} is not connected")
+            elif kind == "input" and cfg.direction_init & mask:
+                failures.append(f"{sig.name} -input on {gpio_name(bits[0])}, which layout_init sets as an output")
+    # Target sense: TGT_PRESENT reads the collector of the sense NPN, active low
+    present = cfg.signals.get("TGT_PRESENT")
+    sense_net = n.net_of(find_parts(n).sense, "3")
+    if present is None or present.input_mask == 0:
+        failures.append("no TGT_PRESENT input signal in the cfg [target sense]")
+    else:
+        bit = present.input_mask.bit_length() - 1
+        if board.ft_gpio.get(bit) != sense_net:
+            failures.append(f"TGT_PRESENT reads {gpio_name(bit)}, the sense transistor collector is on {sense_net}")
+        if not present.invert_input:
+            failures.append("TGT_PRESENT with -input: the collector is low when the target is present, use -ninput")
     # FTDI AN_129 section 3.4 (MPSSE JTAG set-up): value 0x08, direction 0x0B on ADBUS0-3:
     # TCK low, TDI low, TMS high, TDO input.
     low_out, low_dir = cfg.output_init & 0x0F, cfg.direction_init & 0x0F

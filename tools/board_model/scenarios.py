@@ -157,17 +157,24 @@ def all_scenarios(netlist: Netlist, cfg: AdapterConfig) -> list[Scenario]:
 def _power_on(netlist: Netlist, cfg: AdapterConfig, vtref: float) -> Iterator[Scenario]:
     quiet = (not_driven(SWDIO_TMS), not_driven(SWCLK_TCK), not_driven(TDI), not_driven(NRESET))
     released = _expect(TargetEnd(NRESET), Logic.HIGH)
+    # Rest levels from the probe's own bias resistors, no target pull-up assumed:
+    # IEEE 1149.1 and SWD want TMS/SWDIO and TDI high and SWCLK low when nobody drives them.
+    rest = (
+        _expect(TargetEnd(SWDIO_TMS), Logic.HIGH),
+        _expect(TargetEnd(TDI), Logic.HIGH),
+        _expect(TargetEnd(SWCLK_TCK), Logic.LOW),
+    )
     for pullup in FT_PULLUP_CASES:
         tag = _pullup_tag(pullup)
         yield Scenario(
             f"power-on, UART default, {tag}, VTref {vtref} V",
             lambda p=pullup: _stimulus(netlist, vtref, _uart_pins(p)),
-            (*quiet, released),
+            (*quiet, *rest, released),
         )
         yield Scenario(
             f"MPSSE entry, all FT pins inputs, {tag}, VTref {vtref} V",
             lambda p=pullup: _stimulus(netlist, vtref, _all_inputs(p)),
-            (*quiet, released),
+            (*quiet, *rest, released),
         )
 
 

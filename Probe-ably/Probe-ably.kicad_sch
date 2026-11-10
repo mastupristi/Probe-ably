@@ -6,11 +6,11 @@
 	(paper "A3")
 	(title_block
 		(title "Probe-ably: FT2232H JTAG/SWD probe")
-		(date "2026-11-01")
+		(date "2026-11-10")
 		(rev "A")
+		(company "Mastupristi Circuitry")
 		(comment 1 "VTref 1.65-3.6 V. Target is never powered by the probe.")
 		(comment 2 "See doc/component-selection.en.md")
-		(comment 3 "Mastupristi Circuitry")
 	)
 	(lib_symbols
 		(symbol "74xGxx:74LVC1G3157"
@@ -6512,6 +6512,249 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Transistor_BJT:MMBT3904"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "MMBT3904"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "NPN"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=B 2=E 3=C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "NPN Transistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MMBT3904_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy 0.635 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MMBT3904_1_1"
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Transistor_FET:BSS138"
 			(pin_names
 				(offset 0)
@@ -7650,7 +7893,7 @@
 		)
 		(uuid "8b13e40e-a511-4ff7-a640-37bd27af1bd2")
 	)
-	(text "LC filter: ferrite plus 4.7 uF and 100 nF, close to the pins"
+	(text "LC filter: ferrite 120 R at 100 MHz (BLM18PG121SN1D) plus 4.7 uF and 100 nF, close to the pins"
 		(exclude_from_sim yes)
 		(at 132.08 64.135 0)
 		(effects
@@ -7661,7 +7904,29 @@
 		)
 		(uuid "8e38edc6-5d75-4bab-9828-0053d278a49f")
 	)
-	(text "B-side pull-downs"
+	(text "C6-C9: VCCIO pins 20, 31, 42, 56. C10: VREGIN 50. C11-C13: VCORE 12, 37, 64.\nC14: VREGOUT 49. C15, C16: VPHY 4. C17, C18: VPLL 9. One capacitor per pin."
+		(exclude_from_sim yes)
+		(at 132.08 26.035 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "023a52c2-a043-4cac-915b-763be3e5a257")
+	)
+	(text "close to the U5, U6 B pins"
+		(exclude_from_sim yes)
+		(at 332.74 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "09e458d6-4ca6-460f-a5f0-62f6b5c67266")
+	)
+	(text "B-side pull resistors"
 		(exclude_from_sim yes)
 		(at 299.72 162.56 0)
 		(effects
@@ -7684,9 +7949,9 @@
 		)
 		(uuid "95dad3e4-4ed5-4f1e-a2af-fa634e303337")
 	)
-	(text "R11: fit for SWO on channel B"
+	(text "R11: SWO on channel B (BDBUS1 RXD).\nR12 10k: TDO_A low against the BDBUS1 pull-up."
 		(exclude_from_sim yes)
-		(at 198.12 153.67 0)
+		(at 198.12 156.21 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8201,10 +8466,6 @@
 	(no_connect
 		(at 368.3 227.33)
 		(uuid "63618bed-a882-45ba-b7a7-fc6bd0a17150")
-	)
-	(no_connect
-		(at 195.58 137.16)
-		(uuid "676f7f4e-173e-4d84-b3d2-365810244751")
 	)
 	(no_connect
 		(at 195.58 185.42)
@@ -15497,82 +15758,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 345.44 193.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2bc77931-c166-4349-83d4-edf7fbd4409f")
-		(property "Reference" "#PWR082"
-			(at 345.44 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 345.44 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 345.44 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.44 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 345.44 193.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d263bd83-d991-4f0b-a51d-9cb5c5776fea")
-		)
-		(instances
-			(project "Probe-ably"
-				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
-					(reference "#PWR082")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 294.64 231.14 0)
 		(unit 1)
@@ -16521,7 +16706,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "4153a061-75c7-4b4f-92ee-ca723178fd5d")
 		(property "Reference" "R11"
 			(at 208.28 144.78 90)
@@ -16533,7 +16718,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "1k"
 			(at 208.28 149.86 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16575,7 +16760,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17168"
+		(property "LCSC" "C11702"
 			(at 208.28 147.32 90)
 			(hide yes)
 			(show_name no)
@@ -16597,7 +16782,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF0000TCE"
+		(property "MFR.Part #" "0402WGF1001TCE"
 			(at 208.28 147.32 90)
 			(hide yes)
 			(show_name no)
@@ -16618,82 +16803,6 @@
 			(project "Probe-ably"
 				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
 					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 336.55 193.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "41566cb2-fbab-4978-ada4-08b29675fc7d")
-		(property "Reference" "#PWR081"
-			(at 336.55 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 336.55 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 336.55 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 336.55 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 336.55 193.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eac62cc4-c40f-49a6-b48e-ab6ef9b41ad9")
-		)
-		(instances
-			(project "Probe-ably"
-				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
-					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -19342,82 +19451,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 327.66 193.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6d198cbf-be9f-473e-a85f-7db4a5e4a804")
-		(property "Reference" "#PWR080"
-			(at 327.66 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 327.66 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 327.66 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 327.66 193.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d1d4d48f-d953-4143-a576-9080b239c3ba")
-		)
-		(instances
-			(project "Probe-ably"
-				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
-					(reference "#PWR080")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 104.14 139.7 0)
 		(unit 1)
 		(body_style 1)
@@ -21173,7 +21206,7 @@
 				)
 			)
 		)
-		(property "Value" "10"
+		(property "Value" "22"
 			(at 377.19 48.26 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21215,7 +21248,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25077"
+		(property "LCSC" "C25092"
 			(at 377.19 45.72 90)
 			(hide yes)
 			(show_name no)
@@ -21237,7 +21270,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF100JTCE"
+		(property "MFR.Part #" "0402WGF220JTCE"
 			(at 377.19 45.72 90)
 			(hide yes)
 			(show_name no)
@@ -23100,7 +23133,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18pF"
+		(property "Value" "15pF"
 			(at 116.332 192.405 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23143,7 +23176,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1549"
+		(property "LCSC" "C1548"
 			(at 114.3 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -23165,7 +23198,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402CG180J500NT"
+		(property "MFR.Part #" "0402CG150J500NT"
 			(at 114.3 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -23769,7 +23802,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b3c033c9-1958-489e-8050-d78ba38435bb")
 		(property "Reference" "C24"
 			(at 352.552 32.385 0)
@@ -24012,7 +24045,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C479193"
+		(property "LCSC" "C2450718"
 			(at 129.54 182.88 270)
 			(hide yes)
 			(show_name no)
@@ -24034,7 +24067,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "S3212000121080"
+		(property "MFR.Part #" "ECS-120-10-33B-CKM-TR"
 			(at 129.54 182.88 270)
 			(hide yes)
 			(show_name no)
@@ -24164,7 +24197,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18pF"
+		(property "Value" "15pF"
 			(at 106.172 182.245 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24207,7 +24240,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1549"
+		(property "LCSC" "C1548"
 			(at 104.14 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -24229,7 +24262,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402CG180J500NT"
+		(property "MFR.Part #" "0402CG150J500NT"
 			(at 104.14 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -26088,7 +26121,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "4.7uF"
 			(at 126.492 94.615 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26099,7 +26132,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -26131,7 +26164,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923"
+		(property "LCSC" "C1779"
 			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -26142,7 +26175,7 @@
 				)
 			)
 		)
-		(property "JLC" "0402"
+		(property "JLC" "0805"
 			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -26153,7 +26186,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL05A105KA5NQNC"
+		(property "MFR.Part #" "CL21A475KAQNNNE"
 			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -29613,7 +29646,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 238.252 182.245 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29656,7 +29689,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25744"
 			(at 236.22 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -29678,7 +29711,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1003TCE"
+		(property "MFR.Part #" "0402WGF1002TCE"
 			(at 236.22 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -29816,82 +29849,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 318.77 193.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f679b7ff-1a70-4284-ba52-28fd6bdf143f")
-		(property "Reference" "#PWR079"
-			(at 318.77 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 318.77 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 318.77 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 318.77 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 318.77 193.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "95d8a63d-e368-4a78-abf7-c0deddc0a693")
-		)
-		(instances
-			(project "Probe-ably"
-				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
-					(reference "#PWR079")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R_Small")
 		(at 86.36 68.58 90)
 		(unit 1)
@@ -29912,7 +29869,7 @@
 				)
 			)
 		)
-		(property "Value" "12k"
+		(property "Value" "10k"
 			(at 86.36 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29954,7 +29911,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25752"
+		(property "LCSC" "C25744"
 			(at 86.36 68.58 90)
 			(hide yes)
 			(show_name no)
@@ -29976,7 +29933,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1202TCE"
+		(property "MFR.Part #" "0402WGF1002TCE"
 			(at 86.36 68.58 90)
 			(hide yes)
 			(show_name no)
@@ -30656,6 +30613,46 @@
 		)
 		(uuid "149e3c15-7af7-484b-965e-f3d16e1ab90b")
 	)
+	(label "VTREF"
+		(at 318.77 193.04 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "43486a6d-d529-4c49-91c3-7f5535c6e586")
+	)
+	(label "VTREF"
+		(at 327.66 193.04 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a939a14b-9119-454f-a085-f9720f51df6b")
+	)
+	(label "VTREF"
+		(at 336.55 193.04 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "129e0b42-32f1-4427-8a6a-bf49a1f5ee9a")
+	)
+	(label "VTREF"
+		(at 345.44 193.04 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "25e67a99-5540-4a05-994a-9255679f02e4")
+	)
 	(symbol
 		(lib_id "Probe-ably:LED Y")
 		(at 66.04 43.18 0)
@@ -30953,6 +30950,834 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:MMBT3904")
+		(at 170.18 236.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0dcc7163-1592-40e0-a436-7c7c65588e3a")
+		(property "Reference" "Q2"
+			(at 175.26 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MMBT3904"
+			(at 175.26 237.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 170.18 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 170.18 236.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7420353"
+			(at 170.18 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLC" "SOT-23"
+			(at 170.18 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "MMBT3904"
+			(at 170.18 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ecc84d1f-b623-426d-aeea-dbd481105772")
+		)
+		(pin "2"
+			(uuid "4df6932a-7663-4546-b6e3-ff30c19114f4")
+		)
+		(pin "3"
+			(uuid "056a1f41-ae74-41e2-bd51-f38aa0874329")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 160.02 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0b423ed3-aafd-451f-8017-588e01c8c03f")
+		(property "Reference" "R41"
+			(at 156.21 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "47k"
+			(at 156.21 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 160.02 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25792"
+			(at 160.02 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLC" "0402"
+			(at 160.02 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "0402WGF4702TCE"
+			(at 160.02 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "128f3fc1-63f9-4250-b368-476608d24e60")
+		)
+		(pin "2"
+			(uuid "66201156-e398-4825-b6cd-c751878d4f75")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "R41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 160.02 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3c8c79bf-5d3f-4dff-84be-52668a2a36a2")
+		(property "Reference" "R42"
+			(at 156.21 240.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100k"
+			(at 156.21 242.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 160.02 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 160.02 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLC" "0402"
+			(at 160.02 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "0402WGF1003TCE"
+			(at 160.02 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8226db18-2616-4988-90a7-6464b22969de")
+		)
+		(pin "2"
+			(uuid "48e88925-32ba-4036-97fc-80e75ba0df1b")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "R42")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 172.72 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "116434a6-2e8b-4d29-850f-71e04eef0d0c")
+		(property "Reference" "R43"
+			(at 175.26 224.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 175.26 227.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 172.72 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 172.72 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 172.72 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLC" "0402"
+			(at 172.72 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "0402WGF1003TCE"
+			(at 172.72 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d760857a-c12f-4bb5-a4d5-ca0368b16070")
+		)
+		(pin "2"
+			(uuid "47756a46-d705-49b9-bf40-b02eec07496c")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "R43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 172.72 223.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3843f40-7fde-434b-a0da-8f811b03b19d")
+		(property "Reference" "#PWR107"
+			(at 172.72 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 172.72 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 172.72 223.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa36a9c8-7e78-43f6-80ab-c2ef6e8b2ca1")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "#PWR107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0c06007b-0f57-45d3-a5f8-25c38d0c6a6d")
+		(property "Reference" "#PWR108"
+			(at 160.02 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 160.02 247.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "af9944be-a8ef-49b6-bd5f-9ed20b384a93")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "#PWR108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 172.72 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "315c3a41-79cd-426c-a3ef-7b1a79d582c6")
+		(property "Reference" "#PWR109"
+			(at 172.72 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 172.72 247.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 172.72 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a7d7f6b7-eb8d-4bc6-a414-650b47e18281")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "#PWR109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 160.02 228.6) (xy 160.02 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82c07e49-ca78-43ee-a707-9198a4da4cce")
+	)
+	(label "VTREF"
+		(at 160.02 226.06 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6a95685c-da53-4107-ae59-f58123751633")
+	)
+	(wire
+		(pts
+			(xy 160.02 233.68) (xy 160.02 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13ff2015-f963-4400-91c7-a668e27526bc")
+	)
+	(wire
+		(pts
+			(xy 160.02 236.22) (xy 160.02 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5506569d-be6a-42f4-bec8-747cbb6d65fa")
+	)
+	(wire
+		(pts
+			(xy 160.02 236.22) (xy 165.1 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "742f7e9d-83b3-4baa-8b2b-997482273071")
+	)
+	(junction
+		(at 160.02 236.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "47c6642f-1ef6-4789-85b5-320536a2c4f7")
+	)
+	(wire
+		(pts
+			(xy 172.72 228.6) (xy 172.72 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "abb35069-4839-4ce9-88c3-cb3755b82d94")
+	)
+	(wire
+		(pts
+			(xy 172.72 231.14) (xy 180.34 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5d759f6-bbe3-4623-9985-63a8dab1771a")
+	)
+	(junction
+		(at 172.72 231.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "615db256-871d-49f3-b03b-1563b095342f")
+	)
+	(label "TGT_SENSE"
+		(at 180.34 231.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6c36a4c-99f4-46c7-a608-8e3f0e0ff54d")
+	)
+	(wire
+		(pts
+			(xy 172.72 241.3) (xy 172.72 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffce821c-4c36-461b-97d7-9654508bbe80")
+	)
+	(wire
+		(pts
+			(xy 195.58 137.16) (xy 198.12 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b549f790-4cd4-4641-b26f-cf1e31c24483")
+	)
+	(label "TGT_SENSE"
+		(at 198.12 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1e611a9c-3ce7-47d9-8266-945352bdffb6")
+	)
+	(text "Target sense"
+		(exclude_from_sim yes)
+		(at 147.32 218.44 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "23a2a16c-6520-4a57-9bdd-bd03c963f831")
+	)
+	(text "TGT_SENSE (ACBUS6): low = target present.\nThreshold about 0.8-1.2 V, VTref load below 65 uA."
+		(exclude_from_sim yes)
+		(at 147.32 254.0 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c4be094-fae9-447d-ad64-7162c8a24478")
 	)
 	(sheet_instances
 		(path "/"

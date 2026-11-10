@@ -83,7 +83,8 @@ def _fmt_ohms(x: float) -> str:
         if x >= mult:
             s = f"{x / mult:g}"
             return s.replace(".", unit) if "." in s else s + unit
-    return f"{x:g}"
+    s = f"{x:g}"
+    return s.replace(".", "R")  # 2.2 -> 2R2, the notation board.py parses
 
 
 def _is_unconnected(net: str) -> bool:

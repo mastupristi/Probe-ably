@@ -39,6 +39,8 @@ class Signal:
     invert_data: bool = False
     oe_mask: int = 0
     invert_oe: bool = False
+    input_mask: int = 0
+    invert_input: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,7 +66,7 @@ class Gpio:
 
 _DATA_OPTIONS = {"-data": False, "-ndata": True}
 _OE_OPTIONS = {"-oe": False, "-noe": True}
-_IGNORED_OPTIONS = {"-input", "-ninput"}
+_INPUT_OPTIONS = {"-input": False, "-ninput": True}
 
 
 def parse_cfg(text: str) -> AdapterConfig:
@@ -186,6 +188,10 @@ def _signal(words: list[str], line_no: int) -> Signal:
             signal = dataclasses.replace(
                 signal, oe_mask=int(value, 0), invert_oe=_OE_OPTIONS[option]
             )
-        elif option not in _IGNORED_OPTIONS:
+        elif option in _INPUT_OPTIONS:
+            signal = dataclasses.replace(
+                signal, input_mask=int(value, 0), invert_input=_INPUT_OPTIONS[option]
+            )
+        else:
             raise CfgError(f"line {line_no}: layout_signal option {option} is not modelled")
     return signal

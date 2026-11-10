@@ -94,6 +94,25 @@ NETLIST_MUTATIONS: dict[str, Callable[[Netlist], Netlist]] = {
     "USB-C CC2 without Rd": lambda n: mark_dnp(n, "R2"),
     "J2 VTref and GND swapped": lambda n: rewire(rewire(n, PinRef("J2", "1"), "GND"), PinRef("J2", "3"), "/T_VTREF"),
     "T_TCK without ESD channel": lambda n: rewire(n, PinRef("U8", "1"), "GND"),
+    # B-side bias resistors: pull-ups to VTref on TMS/SWDIO and TDI, pull-down on TCK
+    "R23 (SWDIO/TMS bias) back to GND": lambda n: rewire(n, PinRef("R23", "2"), "GND"),
+    "R25 (TDI bias) back to GND": lambda n: rewire(n, PinRef("R25", "2"), "GND"),
+    "R25 (TDI bias) to +3V3 instead of VTref": lambda n: rewire(n, PinRef("R25", "2"), "+3V3"),
+    "R21 (TCK pull-down) to VTref": lambda n: rewire(n, PinRef("R21", "2"), "/VTREF"),
+    # Target sense
+    "Q2 emitter on +3V3": lambda n: rewire(n, PinRef("Q2", "2"), "+3V3"),
+    "R41 (sense base) from +3V3 instead of VTref": lambda n: rewire(n, PinRef("R41", "1"), "+3V3"),
+    "R42 (sense threshold) not fitted": lambda n: mark_dnp(n, "R42"),
+    "R43 (sense pull-up) not fitted": lambda n: mark_dnp(n, "R43"),
+    "Q2 collector off ACBUS6": lambda n: rewire(n, PinRef("Q2", "3"), "/__open"),
+    # SWO on channel B (R11, R12)
+    "R12 (TDO_A pull-down) back to 100k with R11 fitted": lambda n: _with_value(n, "R12", "100k"),
+    "R11 0R: no limit against BDBUS1 as an output": lambda n: _with_value(n, "R11", "0R"),
+    # found by the systematic scan, 2026-11-10
+    "Q2 base directly on VTref": lambda n: rewire(n, PinRef("Q2", "1"), "/VTREF"),
+    "R41 470k: no drive at VTref 1.65 V": lambda n: _with_value(n, "R41", "470k"),
+    "R41 4k7: VTref load": lambda n: _with_value(n, "R41", "4k7"),
+    "R42 10k: threshold above VTref": lambda n: _with_value(n, "R42", "10k"),
 }
 
 CFG_MUTATIONS: dict[str, tuple[str, str]] = {
@@ -108,6 +127,10 @@ CFG_MUTATIONS: dict[str, tuple[str, str]] = {
     "LED mask also on ADBUS5 (reset with every blink)": ("LED -ndata 0x0800", "LED -ndata 0x0820"),
     "SWDIO_OE mask also on TMS": ("SWDIO_OE -ndata 0x0040", "SWDIO_OE -ndata 0x0048"),
     "TCK starts high (AN_129: low)": ("layout_init 0x2c48 0x2eeb", "layout_init 0x2c49 0x2eeb"),
+    "TGT_PRESENT on ACBUS7, not the sense pin": ("TGT_PRESENT -ninput 0x4000", "TGT_PRESENT -ninput 0x8000"),
+    "TGT_PRESENT not inverted": ("TGT_PRESENT -ninput 0x4000", "TGT_PRESENT -input 0x4000"),
+    "ACBUS6 (sense) set as output in layout_init": ("layout_init 0x2c48 0x2eeb", "layout_init 0x2c48 0x6eeb"),
+    "TGT_PRESENT missing": ("ftdi layout_signal TGT_PRESENT -ninput 0x4000", ""),
 }
 
 
