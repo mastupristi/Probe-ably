@@ -1041,8 +1041,8 @@
 		(uuid "0fc748aa-6be3-4455-8821-83b395a844ac")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)

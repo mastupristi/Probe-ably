@@ -130,8 +130,8 @@
 		(uuid "8111a2e1-4c7e-487a-8998-d8af72c7e2d4")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
