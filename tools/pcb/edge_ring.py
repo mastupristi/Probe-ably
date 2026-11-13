@@ -44,15 +44,26 @@ def band(board):
     return outer, mid
 
 
+_removed = []   # removed items stay alive: freeing them from Python crashes (pcbnew, KiCad 10.0.4)
+
+
+def _drop(board, item):
+    board.Remove(item)
+    item.thisown = False
+    _removed.append(item)
+
+
 def remove_old(board):
+    # Read the groups first: after a Remove() the Groups() wrappers lose their
+    # type (plain SwigPyObject, no GetName) in KiCad 10.0.4.
+    groups = [g for g in board.Groups() if g.GetName().startswith(TAG)]
     for z in list(board.Zones()):
         if z.GetZoneName().startswith(TAG):
-            board.Remove(z)
-    for g in list(board.Groups()):
-        if g.GetName().startswith(TAG):
-            for item in list(g.GetItems()):
-                board.Remove(item)
-            board.Remove(g)
+            _drop(board, z)
+    for g in groups:
+        for item in list(g.GetItems()):
+            _drop(board, item)
+        _drop(board, g)
 
 
 def zone(board, poly, layers, name, net=None):
