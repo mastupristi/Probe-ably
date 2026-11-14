@@ -19583,6 +19583,17 @@
 			(uuid "1875352f-f8c8-4c48-8f52-9a7bd3485c87")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dModels/SHF-110-01-L-D-SM-LC-TR.stp"
+			(offset
+				(xyz 0 0 0.129)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 90)
+			)
+		)
 	)
 	(footprint "MountingHole:MountingHole_2.7mm_M2.5"
 		(layer "F.Cu")

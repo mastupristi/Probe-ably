@@ -407,4 +407,15 @@
 		(uuid "2033f2a8-9a68-4c98-9f9c-1c9363bd9c15")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dModels/SHF-110-01-L-D-SM-LC-TR.stp"
+		(offset
+			(xyz 0 0 0.129)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 90)
+		)
+	)
 )
