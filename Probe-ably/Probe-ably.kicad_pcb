@@ -775,7 +775,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4k7"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(uuid "b9d4e525-a060-446e-a276-6d8678f11135")
@@ -820,7 +820,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25900"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -846,7 +846,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1001TCE"
+		(property "MFR.Part #" "0402WGF4701TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18092,7 +18092,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4k7"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(uuid "b27b2e5b-f88a-4531-ac54-fda27246c210")
@@ -18137,7 +18137,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25900"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18163,7 +18163,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1001TCE"
+		(property "MFR.Part #" "0402WGF4701TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -25622,7 +25622,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4k7"
 			(at 86.36 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25664,7 +25664,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25900"
 			(at 86.36 30.48 90)
 			(hide yes)
 			(show_name no)
@@ -25686,7 +25686,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1001TCE"
+		(property "MFR.Part #" "0402WGF4701TCE"
 			(at 86.36 30.48 90)
 			(hide yes)
 			(show_name no)
@@ -30811,7 +30811,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4k7"
 			(at 86.36 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30853,7 +30853,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25900"
 			(at 86.36 43.18 90)
 			(hide yes)
 			(show_name no)
@@ -30875,7 +30875,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1001TCE"
+		(property "MFR.Part #" "0402WGF4701TCE"
 			(at 86.36 43.18 90)
 			(hide yes)
 			(show_name no)
