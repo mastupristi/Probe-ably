@@ -14582,7 +14582,7 @@
 		(descr "USON-10 2.5x1.0mm_ Pitch 0.5mm http://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf")
 		(tags "USON-10 2.5x1.0mm Pitch 0.5mm")
 		(property "Reference" "U9"
-			(at 0.94 2.238 180)
+			(at 0.94 2.288 180)
 			(layer "F.SilkS")
 			(uuid "93558292-3d7d-438f-826e-995579a4d89e")
 			(effects
@@ -23547,6 +23547,17 @@
 		(at 166.6 128.21 0)
 		(layer "F.SilkS")
 		(uuid "d09bfe13-ff70-4942-bfd0-51e057f37aea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "MAX 3.6V"
+		(at 168.75 125.6 0)
+		(layer "F.SilkS")
+		(uuid "6e8bd17e-ddae-414f-8b06-cb979404f04c")
 		(effects
 			(font
 				(size 1 1)
