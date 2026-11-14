@@ -15566,7 +15566,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Probe-ably:BoxHeader_2x05_P1.27mm_SMD_Universal"
+		(property "Footprint" "Probe-ably:BoxHeader_2x05_P1.27mm_SMD"
 			(at 386.08 83.82 0)
 			(hide yes)
 			(show_name no)
