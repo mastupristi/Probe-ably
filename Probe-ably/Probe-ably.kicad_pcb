@@ -19583,15 +19583,15 @@
 			(uuid "1875352f-f8c8-4c48-8f52-9a7bd3485c87")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dModels/SHF-110-01-L-D-SM-LC-TR.stp"
+		(model "${KIPRJMOD}/3dModels/HANXIA_HX-JN1.27-2x10-TP-H4.9_C42455947.step"
 			(offset
-				(xyz 0 0 0.129)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 90)
+				(xyz 0 0 90)
 			)
 		)
 	)
