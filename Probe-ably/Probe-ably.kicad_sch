@@ -8479,6 +8479,32 @@
 		(at 391.16 185.42)
 		(uuid "88389457-67b5-4a58-90fa-b4c4ee05be80")
 	)
+	(junction
+		(at 182.88 231.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e12fff4e-21da-44fe-b065-520d21e72af2")
+	)
+	(wire
+		(pts
+			(xy 182.88 231.14) (xy 187.96 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "699da73d-283c-43d0-8395-7ba96737eb80")
+	)
+	(wire
+		(pts
+			(xy 182.88 228.6) (xy 182.88 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e1381ad-c92f-4958-bc55-cb2663a9ed67")
+	)
 	(wire
 		(pts
 			(xy 195.58 134.62) (xy 198.12 134.62)
@@ -31702,7 +31728,7 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 231.14) (xy 180.34 231.14)
+			(xy 172.72 231.14) (xy 182.88 231.14)
 		)
 		(stroke
 			(width 0)
@@ -31717,7 +31743,7 @@
 		(uuid "615db256-871d-49f3-b03b-1563b095342f")
 	)
 	(label "TGT_SENSE"
-		(at 180.34 231.14 0)
+		(at 187.96 231.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -31768,7 +31794,7 @@
 		)
 		(uuid "23a2a16c-6520-4a57-9bdd-bd03c963f831")
 	)
-	(text "TGT_SENSE (ACBUS6): low = target present.\nThreshold about 0.8-1.2 V, VTref load below 65 uA."
+	(text "TGT_SENSE (ACBUS6): low = target present, D5 lit.\nThreshold about 0.8-1.4 V, VTref load below 65 uA."
 		(exclude_from_sim yes)
 		(at 147.32 254.0 0)
 		(effects
@@ -31778,6 +31804,308 @@
 			(justify left bottom)
 		)
 		(uuid "1c4be094-fae9-447d-ad64-7162c8a24478")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 182.88 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f88bbefc-dd7a-4ba8-9fb6-c7e166079e1d")
+		(property "Reference" "R44"
+			(at 185.42 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 185.42 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 182.88 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 182.88 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 182.88 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLC" "0402"
+			(at 182.88 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "0402WGF1002TCE"
+			(at 182.88 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "66f40775-07cd-41c2-b61f-a6be9ed1f3a5")
+		)
+		(pin "2"
+			(uuid "59146f2b-78b1-4c7f-8b06-54a4fc07e223")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "R44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Probe-ably:LED G")
+		(at 182.88 224.79 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ecd90a4-f595-4c40-9cb6-b7d94b149d11")
+		(property "Reference" "D5"
+			(at 185.42 223.52 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "KT-0805G"
+			(at 185.42 226.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 182.88 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 182.88 224.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2297"
+			(at 182.88 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLC" "0805"
+			(at 182.88 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "KT-0805G"
+			(at 182.88 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "935f1e0e-8ba4-405e-b883-69e3addc2814")
+		)
+		(pin "2"
+			(uuid "4b652331-1d48-4c71-bfae-6aa95fb97aa1")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 182.88 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c8670288-b170-4c70-b222-32a4523c0c54")
+		(property "Reference" "#PWR110"
+			(at 182.88 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 182.88 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 182.88 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 182.88 215.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5b74a902-d4fa-4d5c-911d-cdc7d925fc0a")
+		)
+		(instances
+			(project "Probe-ably"
+				(path "/3e35a4bd-7636-42e1-b37c-715db24ea0d4"
+					(reference "#PWR110")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

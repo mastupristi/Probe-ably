@@ -113,6 +113,9 @@ NETLIST_MUTATIONS: dict[str, Callable[[Netlist], Netlist]] = {
     "R41 470k: no drive at VTref 1.65 V": lambda n: _with_value(n, "R41", "470k"),
     "R41 4k7: VTref load": lambda n: _with_value(n, "R41", "4k7"),
     "R42 10k: threshold above VTref": lambda n: _with_value(n, "R42", "10k"),
+    # VTREF LED on the sense collector
+    "R44 (VTREF LED) 1k: Q2 cannot sink the LED": lambda n: _with_value(n, "R44", "1k"),
+    "D5 (VTREF LED) anode resistor to GND": lambda n: rewire(n, PinRef("R44", "1"), "GND"),
 }
 
 CFG_MUTATIONS: dict[str, tuple[str, str]] = {

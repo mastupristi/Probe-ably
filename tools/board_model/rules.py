@@ -261,7 +261,16 @@ def _rules(n: Netlist) -> Iterator[str]:
     yield from expect(coll in ft_a, f"{q}.3 (collector, {coll}) not on a channel A pin of {ft} [target sense]")
     yield from expect(bool(g.resistor_to(coll, v33)), f"{q}.3 (collector, {coll}) has no pull-up to +3.3 V [target sense]")
     yield from expect(base not in vtref, f"{q}.1 (base) directly on VTref {base}: no base resistor [target sense]")
-    yield from _sense_values(n, g, base, coll, vtref, gnd, v33, q)
+    # VTREF LED: +3.3 V -> resistor -> LED -> collector, lit when the target is present;
+    # Q2 must sink its current too
+    led_r = []
+    for d in sorted(r for r in n.components if r.startswith("D") and not n.components[r].dnp):
+        pins = n.pins_of(d)
+        k = next((nt for pin, nt in pins.items() if n.pin_function.get(PinRef(d, pin), "").startswith("K")), None)
+        a = next((nt for pin, nt in pins.items() if n.pin_function.get(PinRef(d, pin), "").startswith("A")), None)
+        if k == coll and a is not None:
+            led_r += [parse_ohm(n.components[r].value) for r in g.resistor_to(a, v33)]
+    yield from _sense_values(n, g, base, coll, vtref, gnd, v33, q, led_r)
     # Target ESD, TI TPD4E02B04 Table 4-1: GND 3 and 8
     for u in p.tvs:
         yield from on(u, ["3", "8"], gnd, "GND", "TPD4E02B04 Table 4-1")
@@ -295,11 +304,14 @@ def _rules(n: Netlist) -> Iterator[str]:
 # MMBT3904 minimum of onsemi/JEDEC (the hongjiacheng sheet gives only 100 at 10 mA);
 # ACBUS6 internal pull-up 40 k minimum and VIL 0.8 V (DS_FT2232H Table 5.3).
 SENSE_VBE_MAX_V, SENSE_HFE_MIN, FT_RPU_MIN_OHM, FT_VIL_V = 0.75, 40.0, 40e3, 0.8
+# Lowest forward voltage of the green LED at tens of uA: estimate, below the 2.6 V at 5 mA of the
+# LCSC listing, so the LED current is overestimated (ngspice: spice/tgt_sense_led.py)
+LED_VF_MIN_V = 1.8
 VTREF_MIN_V, VTREF_MAX_V, SENSE_VTREF_LOAD_MAX_A = 1.65, 3.6, 100e-6
 
 
 def _sense_values(n: Netlist, g: _Graph, base: str, coll: str, vtref: set[str], gnd: str, v33: str,
-                  q: str) -> Iterator[str]:
+                  q: str, led_r: list[float] | None = None) -> Iterator[str]:
     def ohm(refs: list[str]) -> float | None:
         return parse_ohm(n.components[refs[0]].value) if refs else None
     rb = ohm([r for r, o in g.across(base, "R") if o in vtref])
@@ -312,10 +324,12 @@ def _sense_values(n: Netlist, g: _Graph, base: str, coll: str, vtref: set[str], 
         yield f"{q}: sense threshold up to {vth:.2f} V, too close to VTref {VTREF_MIN_V} V [target sense]"
     ib = (VTREF_MIN_V - SENSE_VBE_MAX_V) / rb - SENSE_VBE_MAX_V / rbe
     pull = rc * FT_RPU_MIN_OHM / (rc + FT_RPU_MIN_OHM)
-    ic_need = (3.3 - FT_VIL_V) / pull
+    i_led = sum(max(0.0, 3.3 - LED_VF_MIN_V - FT_VIL_V) / r for r in (led_r or []))
+    ic_need = (3.3 - FT_VIL_V) / pull + i_led
     if ib * SENSE_HFE_MIN < ic_need:
+        extra = f" and {i_led * 1e6:.0f} uA of LED" if i_led else ""
         yield (f"{q}: at VTref {VTREF_MIN_V} V the base current ({ib * 1e6:.1f} uA) cannot pull ACBUS"
-               f" below {FT_VIL_V} V against {pull / 1e3:.0f} k (needs {ic_need * 1e6:.0f} uA at hFE {SENSE_HFE_MIN:.0f}) [target sense]")
+               f" below {FT_VIL_V} V against {pull / 1e3:.0f} k{extra} (needs {ic_need * 1e6:.0f} uA at hFE {SENSE_HFE_MIN:.0f}) [target sense]")
     load = VTREF_MAX_V / rb
     if load > SENSE_VTREF_LOAD_MAX_A:
         yield f"{q}: sense loads VTref with up to {load * 1e6:.0f} uA (limit {SENSE_VTREF_LOAD_MAX_A * 1e6:.0f}) [target sense]"

@@ -99,8 +99,12 @@ def capacitance_uf(netlist: Netlist, nets: tuple[str, ...]) -> float:
 
 def build_report(netlist: Netlist, board: Board, idle: Stimulus, worst: list[Stimulus]) -> PowerReport:
     idle_eval = evaluate(board, idle)
-    idle_resistors = _resistor_and_led_ma(netlist, board, idle_eval)
-    worst_resistors = max(_resistor_and_led_ma(netlist, board, evaluate(board, s)) for s in [idle, *worst])
+    # the VTREF LED (D5) is lit by the sense transistor, which the logic model does not simulate:
+    # count it whenever the stimulus has the target powered
+    sense_led = _sense_led_ma(netlist)
+    lit = lambda st: sense_led if st.vtref_v >= SENSE_LED_VTREF_V else 0.0
+    idle_resistors = _resistor_and_led_ma(netlist, board, idle_eval) + lit(idle)
+    worst_resistors = max(_resistor_and_led_ma(netlist, board, evaluate(board, s)) + lit(s) for s in [idle, *worst])
     fixed_typ = sum(load.typ_ma for load in FIXED_LOADS)
     fixed_max = sum(load.max_ma for load in FIXED_LOADS)
     resistors = Load("pull resistors and LEDs (model)", idle_resistors, worst_resistors, "board model node voltages")
@@ -208,6 +212,21 @@ def _switched_led_ma(netlist: Netlist, board: Board, ev: Evaluation) -> float:
             if volts is not None and volts < 0.5:
                 total += _led_ma(netlist, pin.ref)
     return total
+
+
+SENSE_LED_VTREF_V = 1.4   # VTref above which the sense transistor is on (spice/tgt_sense_led.py: 0.8-1.4 V)
+
+
+def _sense_led_ma(netlist: Netlist) -> float:
+    """LEDs with the cathode on the collector of the target-sense NPN (MMBT3904): lit with the target."""
+    collectors = {net for pin, net in netlist.pin_net.items()
+                  if pin.pin == "3" and "MMBT3904" in (netlist.components[pin.ref].value or "")}
+    return sum(
+        _led_ma(netlist, pin.ref)
+        for pin, net in netlist.pin_net.items()
+        if net in collectors and pin.ref.startswith("D") and not netlist.components[pin.ref].dnp
+        and netlist.pin_function.get(pin, "").startswith("K")
+    )
 
 
 def _always_on_led_ma(netlist: Netlist) -> float:
