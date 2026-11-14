@@ -760,7 +760,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "06cc6e7c-d7b5-4412-83a6-14663af0cc2b")
-		(at 128.1 126.9 90)
+		(at 124.477 126.238 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R35"
@@ -2567,7 +2567,7 @@
 	(footprint "LED_SMD:LED_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "1f41e5f6-70e1-4dcb-b6f8-0e762bea8754")
-		(at 122.75 126.9 -90)
+		(at 137.16 126.238 -90)
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "LED")
 		(property "Reference" "D5"
@@ -5917,7 +5917,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "3c7e22de-bf35-4f76-bb3f-cd39414c6c60")
-		(at 120.95 126.4 -90)
+		(at 135.36 126.246 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R44"
@@ -6728,10 +6728,10 @@
 	(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 		(layer "F.Cu")
 		(uuid "4b52625a-d11c-4f52-a84a-2df8d01b3e36")
-		(at 117.6 108)
+		(at 117.6 108 -90)
 		(descr "SMD3225/4, Crystal, 3.2x2.5mm package, SMD, http://www.txccrystal.com/images/pdf/7m-accuracy.pdf")
 		(property "Reference" "Y1"
-			(at 1.29675 3.074762 90)
+			(at 1.29675 3.074762 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "fe5271a4-f8d8-42e4-a697-4669f0842fd8")
@@ -6743,7 +6743,7 @@
 			)
 		)
 		(property "Value" "12MHz"
-			(at 0 2.45 0)
+			(at 0 2.45 90)
 			(layer "F.Fab")
 			(uuid "75188834-9334-4da4-881d-c3f5473b21c1")
 			(effects
@@ -6754,7 +6754,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d3a8ba6d-da7e-47ba-aecc-7599b6e65a8b")
@@ -6765,7 +6765,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "290ecafa-bc66-421b-a7f5-c0d9877119b6")
@@ -6776,7 +6776,7 @@
 			)
 		)
 		(property "KiLib_Generator" "crystal_resonator_oscillator"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "64ca5623-470f-465f-8db6-f74abbf92b0f")
@@ -6788,7 +6788,7 @@
 			)
 		)
 		(property "LCSC" "C2450718"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6801,7 +6801,7 @@
 			)
 		)
 		(property "JLC" "SMD3225-4P"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6814,7 +6814,7 @@
 			)
 		)
 		(property "MFR.Part #" "ECS-120-10-33B-CKM-TR"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6839,16 +6839,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -2.06 -1.71)
-			(end -2.06 1.71)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a352133e-e9a1-4859-9ecb-060b885474a3")
-		)
-		(fp_line
 			(start -2.06 1.71)
 			(end 2.06 1.71)
 			(stroke
@@ -6857,6 +6847,16 @@
 			)
 			(layer "F.SilkS")
 			(uuid "78eedca5-ad12-43eb-a96b-38955c9aeb28")
+		)
+		(fp_line
+			(start -2.06 -1.71)
+			(end -2.06 1.71)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a352133e-e9a1-4859-9ecb-060b885474a3")
 		)
 		(fp_rect
 			(start -2.1 -1.75)
@@ -6882,7 +6882,7 @@
 			(uuid "37a23ef7-47c0-4b3b-a06b-c288f3a84f7e")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "12ef8e61-0c1a-4812-9f7f-c7eca2e6a8da")
 			(effects
@@ -6893,7 +6893,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.1 0.85)
+			(at -1.1 0.85 270)
 			(size 1.4 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
@@ -6903,7 +6903,7 @@
 			(uuid "fa4f52fc-0957-4b10-8a7b-04afec9bef3e")
 		)
 		(pad "2" smd roundrect
-			(at 1.1 0.85)
+			(at 1.1 0.85 270)
 			(size 1.4 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
@@ -6913,7 +6913,7 @@
 			(uuid "693502f7-0cf9-435c-b976-54a47fc6f88a")
 		)
 		(pad "3" smd roundrect
-			(at 1.1 -0.85)
+			(at 1.1 -0.85 270)
 			(size 1.4 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
@@ -6923,7 +6923,7 @@
 			(uuid "9a140b5b-bc62-4b1d-9f21-1d912f92a7e2")
 		)
 		(pad "4" smd roundrect
-			(at -1.1 -0.85)
+			(at -1.1 -0.85 270)
 			(size 1.4 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
@@ -7342,7 +7342,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "545d7d72-db0e-4de5-bea9-cd350fe7adbb")
-		(at 124.5 126.9 90)
+		(at 120.877 126.238 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R3"
@@ -7540,7 +7540,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
 		(uuid "55d2744b-5619-4fe1-b703-5c53e8d027c1")
-		(at 119.5 130.6)
+		(at 118.999 130.6)
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP8"
@@ -8047,7 +8047,7 @@
 	(footprint "LED_SMD:LED_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "6114f0a7-7dbf-46b0-9f53-b17aa3213cf5")
-		(at 133.5 126.9 -90)
+		(at 129.877 126.238 -90)
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "LED")
 		(property "Reference" "D2"
@@ -9858,7 +9858,7 @@
 	(footprint "LED_SMD:LED_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "87cbeea0-d958-4459-b505-cde97c47ac8f")
-		(at 129.9 126.9 -90)
+		(at 126.277 126.238 -90)
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "LED")
 		(property "Reference" "D3"
@@ -16733,7 +16733,7 @@
 	(footprint "LED_SMD:LED_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "b4548fe4-892e-463c-9614-e415372945d4")
-		(at 126.3 126.9 -90)
+		(at 122.677 126.238 -90)
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "LED")
 		(property "Reference" "D1"
@@ -18077,7 +18077,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "c6182c2a-d5b8-48ca-b907-5509b08b394c")
-		(at 135.3 126.9 90)
+		(at 131.677 126.238 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R40"
@@ -22874,7 +22874,7 @@
 	(footprint "LED_SMD:LED_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "f10e5332-f0d5-444a-8528-945e632e0698")
-		(at 137.1 126.9 -90)
+		(at 133.477 126.238 -90)
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "LED")
 		(property "Reference" "D4"
@@ -23123,7 +23123,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "f1b37e72-9a2a-4340-bdb4-b1afb84cc82e")
-		(at 131.699999 126.9 90)
+		(at 128.076999 126.238 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R4"
@@ -24391,85 +24391,8 @@
 		(layer "Edge.Cuts")
 		(uuid "bfebb967-84d7-443c-bbf1-1379f265c1f6")
 	)
-	(gr_text "3V3"
-		(at 115.6 128.21 0)
-		(layer "F.SilkS")
-		(uuid "448c7025-e712-4814-9ff3-027f3e113c96")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "GND"
-		(at 119.5 128.21 0)
-		(layer "F.SilkS")
-		(uuid "9c3a2e0b-6706-460f-b49f-c46f4bdd4090")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "VTREF"
-		(at 123.7 129.35 0)
-		(layer "F.SilkS")
-		(uuid "1178e844-877c-4439-8574-a7539f14cc01")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "3V3"
-		(at 126.3 131.199999 0)
-		(layer "F.SilkS")
-		(uuid "0b6bebba-7ebe-4761-916c-3a2f3292d46e")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "USER1"
-		(at 129.9 129.35 0)
-		(layer "F.SilkS")
-		(uuid "4a3775c5-c8ab-4bcb-91ef-a4f01210e9f2")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "ACT"
-		(at 133.5 131.199999 0)
-		(layer "F.SilkS")
-		(uuid "82c3ad0c-fbe4-497f-bdf4-a01d49e3d49e")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "USER2"
-		(at 137.1 129.35 0)
-		(layer "F.SilkS")
-		(uuid "56f6321e-a66d-4e97-a5d4-ef50a1a22fd0")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "TCK"
-		(at 140.8 128.21 0)
+		(at 141.081 128.651 0)
 		(layer "F.SilkS")
 		(uuid "a0b87807-1440-4bba-a6d3-17ca9cc73957")
 		(effects
@@ -24480,7 +24403,7 @@
 		)
 	)
 	(gr_text "TMS"
-		(at 144.7 128.21 0)
+		(at 144.981 128.651 0)
 		(layer "F.SilkS")
 		(uuid "ac6deb8e-6af4-4528-970d-6a63c3051e73")
 		(effects
@@ -24491,7 +24414,7 @@
 		)
 	)
 	(gr_text "TDI"
-		(at 148.6 128.21 0)
+		(at 148.881 128.651 0)
 		(layer "F.SilkS")
 		(uuid "d9e17f43-da3f-49ce-9b25-34a591f0b948")
 		(effects
@@ -24502,7 +24425,7 @@
 		)
 	)
 	(gr_text "TDO"
-		(at 152.5 128.21 0)
+		(at 152.781 128.651 0)
 		(layer "F.SilkS")
 		(uuid "e1afa13e-1f79-45c3-a129-20553e1334c3")
 		(effects
@@ -24527,6 +24450,83 @@
 		(at 166.6 128.21 0)
 		(layer "F.SilkS")
 		(uuid "d09bfe13-ff70-4942-bfd0-51e057f37aea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "3V3"
+		(at 115.57 127.889 90)
+		(layer "F.SilkS")
+		(uuid "448c7025-e712-4814-9ff3-027f3e113c96")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 118.999 127.635 90)
+		(layer "F.SilkS")
+		(uuid "9c3a2e0b-6706-460f-b49f-c46f4bdd4090")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "3V3"
+		(at 122.677 129.767 90)
+		(layer "F.SilkS")
+		(uuid "0b6bebba-7ebe-4761-916c-3a2f3292d46e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "USR1"
+		(at 126.171 130.148 90)
+		(layer "F.SilkS")
+		(uuid "4a3775c5-c8ab-4bcb-91ef-a4f01210e9f2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "ACT"
+		(at 129.794 129.921 90)
+		(layer "F.SilkS")
+		(uuid "82c3ad0c-fbe4-497f-bdf4-a01d49e3d49e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "USR2"
+		(at 133.477 130.302 90)
+		(layer "F.SilkS")
+		(uuid "56f6321e-a66d-4e97-a5d4-ef50a1a22fd0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "VTREF"
+		(at 137.092 130.148 90)
+		(layer "F.SilkS")
+		(uuid "1178e844-877c-4439-8574-a7539f14cc01")
 		(effects
 			(font
 				(size 1 1)
@@ -26129,17 +26129,6 @@
 			"e0d1698c-d085-444d-a64d-be070c7db0d9" "ea15d914-5980-47de-a757-363d9a05fa4f"
 			"eadb261b-2b6f-4ad6-b662-0e5b3c108f4c" "f81eb6be-e728-47c7-b78a-e08accdec57e"
 			"f87bce3d-3cb4-437b-86c1-cc6bcc3f51f4"
-		)
-	)
-	(group "signal_names"
-		(uuid "96f0af88-87a5-4e5c-bcb5-5c4b78e83118")
-		(members "0b6bebba-7ebe-4761-916c-3a2f3292d46e" "1178e844-877c-4439-8574-a7539f14cc01"
-			"448c7025-e712-4814-9ff3-027f3e113c96" "4a3775c5-c8ab-4bcb-91ef-a4f01210e9f2"
-			"56f6321e-a66d-4e97-a5d4-ef50a1a22fd0" "82c3ad0c-fbe4-497f-bdf4-a01d49e3d49e"
-			"8e510f89-54db-454b-9f3b-7696a3186568" "9c3a2e0b-6706-460f-b49f-c46f4bdd4090"
-			"a0b87807-1440-4bba-a6d3-17ca9cc73957" "ac6deb8e-6af4-4528-970d-6a63c3051e73"
-			"d09bfe13-ff70-4942-bfd0-51e057f37aea" "d9e17f43-da3f-49ce-9b25-34a591f0b948"
-			"e1afa13e-1f79-45c3-a129-20553e1334c3"
 		)
 	)
 	(embedded_fonts no)
