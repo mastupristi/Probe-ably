@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "SMT 2x10 1.27mm shrouded box header, Arm Cortex Debug+ETM 20-pin. Pads as BoxHeader_2x05_P1.27mm_SMD_Universal (0.74 x 2.79 mm, centres at +-2.03 mm), no locating holes. Body from hanxia HX JN1.27-2x10 TP H4.9 (LCSC C42455947): 19.0 x 5.0 mm, recommended pads 0.74 x 2.50 mm, 6.50 mm outer span. Shroud notch goes on the odd-pin side (silk KEY).")
+	(descr "SMT 2x10 1.27mm shrouded box header, Arm Cortex Debug+ETM 20-pin. Pads as BoxHeader_2x05_P1.27mm_SMD_Universal (0.74 x 2.79 mm, centres at +-2.03 mm), no locating holes. Body from hanxia HX JN1.27-2x10 TP H4.9 (LCSC C42455947): 19.0 x 5.0 mm, recommended pads 0.74 x 2.50 mm, 6.50 mm outer span. Shroud notch goes on the odd-pin side: pin-1 triangle on the silk, notch on F.Fab; courtyard symmetric, 0.375 mm from the pads and 0.5 mm from the body.")
 	(tags "box header shrouded SMD 2x10 1.27mm Cortex debug ETM trace SWD JTAG")
 	(property "Reference" "REF**"
 		(at 0 -10.9 0)
@@ -114,7 +114,7 @@
 	)
 	(fp_poly
 		(pts
-			(xy -4.286092 -5.201459) (xy -4.286092 -6.206617) (xy -3.651211 -5.715)
+			(xy -3.62 -6.33) (xy -2.92 -7.03) (xy -2.92 -6.33)
 		)
 		(stroke
 			(width 0.1)
@@ -124,20 +124,9 @@
 		(layer "F.SilkS")
 		(uuid "b9085e73-8b8c-404c-b5d6-9c7bcc5d5ff6")
 	)
-	(fp_text user "KEY"
-		(at -4.25 0 90)
-		(layer "F.SilkS")
-		(uuid "8111a2e1-4c7e-487a-8998-d8af72c7e2d4")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(fp_line
-		(start -4.8 -10.0)
-		(end 3.8 -10.0)
+		(start -3.8 -10)
+		(end 3.8 -10)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -146,8 +135,8 @@
 		(uuid "e7698823-e089-4c5d-8b02-d67872cb864c")
 	)
 	(fp_line
-		(start 3.8 -10.0)
-		(end 3.8 10.0)
+		(start 3.8 -10)
+		(end 3.8 10)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -156,8 +145,8 @@
 		(uuid "d64f8727-9577-4e98-84b0-2b5ae2cdbdd3")
 	)
 	(fp_line
-		(start 3.8 10.0)
-		(end -4.8 10.0)
+		(start 3.8 10)
+		(end -3.8 10)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -166,8 +155,8 @@
 		(uuid "02821626-87c1-4479-9797-46e6eaa25118")
 	)
 	(fp_line
-		(start -4.8 10.0)
-		(end -4.8 -10.0)
+		(start -3.8 10)
+		(end -3.8 -10)
 		(stroke
 			(width 0.05)
 			(type solid)
