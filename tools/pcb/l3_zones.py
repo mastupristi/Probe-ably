@@ -1,9 +1,9 @@
 """L3 (In2.Cu) power zones: +3V3 on the left, /VTREF on the right, 1 mm apart.
 
 The divide follows the voltage domains: it runs under U5/U6 (A side +3V3, B side
-VTref), leaves the OE pull-ups R33/R34 on the +3V3 side at the top, goes round
-U7/C19 at the bottom, and leaves VTREF a strip under TP1-TP4 (T_* traces); the
-LEDs at the bottom left stay on +3V3. BOUNDARY is the centre line of the gap, in mm from the
+VTref). It is a straight line at x = 145.5 mm:
+U7, C19, the OE pull-ups and the LEDs are all on the left, the test points on the
+right. BOUNDARY is the centre line of the gap, in mm from the
 board's top-left corner (100; 100).
 
 Both zones stay EDGE_PULLBACK inside the outline (power plane pulled back from
@@ -29,15 +29,9 @@ ORIGIN = (100.0, 100.0)
 GAP = 1.0            # mm between the two zones (author, 2026-11-14)
 EDGE_PULLBACK = 1.5  # mm from the board outline
 FAR = 200.0          # mm, "outside the board" for the half-plane polygon
-BOUNDARY = [         # top to bottom; +3V3 is on the left of this line
-    (45.5, -FAR),    # right of the OE pull-ups R33/R34 (+3V3), left of C22/C24 (VTREF)
-    (45.5, 9.0),
-    (44.3, 9.0),
-    (44.3, 22.0),    # under U5/U6: A pins +3V3, B pins VTREF; R32 left, C20 right
-    (48.0, 22.0),    # round C19 and U7 (+3V3)
-    (48.0, 28.3),
-    (39.0, 28.3),    # VTREF strip under TP1-TP4 (T_* tracks); LEDs on the left stay +3V3
-    (39.0, FAR),
+BOUNDARY = [         # top to bottom; +3V3 is on the left of this line (one straight line)
+    (45.5, -FAR),    # under U5/U6 between A and B pins (centres x 43.5); R32-R34, C19, C21, C23 and U7 on the
+    (45.5, FAR),     # left (+3V3), C20/C22/C24, pulls, series R, U8/U9, J2/J3, TP5/TP6 on the right (VTREF)
 ]
 NETS = ("+3V3", "/VTREF")
 

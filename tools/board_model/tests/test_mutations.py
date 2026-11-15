@@ -78,22 +78,22 @@ NETLIST_MUTATIONS: dict[str, Callable[[Netlist], Netlist]] = {
     "U5 VCCB on +3V3 instead of VTref": lambda n: rewire(n, PinRef("U5", "16"), "+3V3"),
     "U6 VCCB on +3V3 instead of VTref": lambda n: rewire(n, PinRef("U6", "16"), "+3V3"),
     "R36 (nRESET pull-up) to +3V3 instead of VTref": lambda n: rewire(n, PinRef("R36", "1"), "+3V3"),
-    "U6 TDI and TMS outputs swapped": lambda n: rewire(
-        rewire(n, PinRef("U6", "11"), "/TMS_B"), PinRef("U6", "10"), "/TDI_B"
+    "U6 TDI and TMS outputs swapped": lambda n: rewire(  # 2B1 (11) TMS_B, 2B2 (10) TDI_B
+        rewire(n, PinRef("U6", "11"), "/TDI_B"), PinRef("U6", "10"), "/TMS_B"
     ),
     # found by the systematic scan (board_model.mutation_scan), 2026-11-04
     "J3 pin 6 (TDO) open": lambda n: rewire(n, PinRef("J3", "6"), "/__open"),
-    "U6 2DIR on FT_TMS, 2A2 on +3V3 (conflict only with TMS low)": lambda n: rewire(
-        rewire(n, PinRef("U6", "3"), "/FT_TMS"), PinRef("U6", "7"), "+3V3"
+    "U6 2DIR on FT_TMS, 2A1 on +3V3 (conflict only with TMS low)": lambda n: rewire(  # FT_TMS on 2A1 (6)
+        rewire(n, PinRef("U6", "3"), "/FT_TMS"), PinRef("U6", "6"), "+3V3"
     ),
-    "U6 VCCA on FT_TMS": lambda n: rewire(rewire(n, PinRef("U6", "1"), "/FT_TMS"), PinRef("U6", "7"), "+3V3"),
+    "U6 VCCA on FT_TMS": lambda n: rewire(rewire(n, PinRef("U6", "1"), "/FT_TMS"), PinRef("U6", "6"), "+3V3"),
     "FT2232H VCCIO pin 20 on GND": lambda n: rewire(n, PinRef("U4", "20"), "GND"),
     "FT2232H D+ and D- swapped": lambda n: rewire(rewire(n, PinRef("U4", "7"), "/USB_D+"), PinRef("U4", "8"), "/USB_D-"),
     "FT2232H REF resistor 1k2": lambda n: _with_value(n, "R9", "1k2"),
     "EEPROM DI and CLK swapped": lambda n: rewire(rewire(n, PinRef("U3", "3"), "/EECLK"), PinRef("U3", "4"), "/EEDATA"),
     "USB-C CC2 without Rd": lambda n: mark_dnp(n, "R2"),
     "J2 VTref and GND swapped": lambda n: rewire(rewire(n, PinRef("J2", "1"), "GND"), PinRef("J2", "3"), "/T_VTREF"),
-    "T_TCK without ESD channel": lambda n: rewire(n, PinRef("U8", "1"), "GND"),
+    "T_TCK without ESD channel": lambda n: rewire(n, PinRef("U8", "2"), "GND"),  # T_TCK on U8 pin 2
     # B-side bias resistors: pull-ups to VTref on TMS/SWDIO and TDI, pull-down on TCK
     "R23 (SWDIO/TMS bias) back to GND": lambda n: rewire(n, PinRef("R23", "2"), "GND"),
     "R25 (TDI bias) back to GND": lambda n: rewire(n, PinRef("R25", "2"), "GND"),

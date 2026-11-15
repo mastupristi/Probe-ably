@@ -1,8 +1,8 @@
 (version 1)
 
-# The POWER net class width (0.4 mm) is only the router default: DRC does not
-# check it. This rule enforces a floor, except inside a part courtyard, where
-# fine-pitch pads (FT2232H 0.5 mm, TPD4E02B04) need the track to neck down.
+# The POWER net class width (0.3 mm) is only the router default: DRC does
+# not check it. This rule enforces it as a floor, except inside a part courtyard,
+# where fine-pitch pads (FT2232H 0.5 mm, TPD4E02B04) need the track to neck down.
 (rule "power_min_width"
   (condition "A.hasNetclass('POWER') && !A.intersectsCourtyard('*')")
   (constraint track_width (min 0.3mm)))
