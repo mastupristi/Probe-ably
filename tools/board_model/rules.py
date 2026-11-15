@@ -274,6 +274,13 @@ def _rules(n: Netlist) -> Iterator[str]:
     # Target ESD, TI TPD4E02B04 Table 4-1: GND 3 and 8
     for u in p.tvs:
         yield from on(u, ["3", "8"], gnd, "GND", "TPD4E02B04 Table 4-1")
+        # NC pins (Table 4-1, 7.3.10): floating, grounded, or the net of the IO pin facing them for
+        # flow-through routing. Any other net would join two target signals through the pad.
+        for nc, io in (("10", "1"), ("9", "2"), ("7", "4"), ("6", "5")):
+            got = net(u, nc)
+            yield from expect(got.startswith("unconnected-") or got in (gnd, net(u, io)),
+                              f"{u}.{nc} (NC) on {got}: only floating, GND or {u}.{io}'s net {net(u, io)} "
+                              f"[TPD4E02B04 7.3.10, flow-through]")
 
     # Arm debug connectors (Arm CoreSight connectors, 10-pin and 20-pin Cortex Debug(+ETM))
     j10, j20 = p.connectors

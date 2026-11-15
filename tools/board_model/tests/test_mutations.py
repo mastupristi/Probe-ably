@@ -94,6 +94,7 @@ NETLIST_MUTATIONS: dict[str, Callable[[Netlist], Netlist]] = {
     "USB-C CC2 without Rd": lambda n: mark_dnp(n, "R2"),
     "J2 VTref and GND swapped": lambda n: rewire(rewire(n, PinRef("J2", "1"), "GND"), PinRef("J2", "3"), "/T_VTREF"),
     "T_TCK without ESD channel": lambda n: rewire(n, PinRef("U8", "2"), "GND"),  # T_TCK on U8 pin 2
+    "U8 flow-through pin 9 on T_TDO instead of T_TCK": lambda n: rewire(n, PinRef("U8", "9"), "/T_TDO"),
     # B-side bias resistors: pull-ups to VTref on TMS/SWDIO and TDI, pull-down on TCK
     "R23 (SWDIO/TMS bias) back to GND": lambda n: rewire(n, PinRef("R23", "2"), "GND"),
     "R25 (TDI bias) back to GND": lambda n: rewire(n, PinRef("R25", "2"), "GND"),

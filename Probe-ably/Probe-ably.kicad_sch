@@ -7972,9 +7972,9 @@
 		)
 		(uuid "4431e5ae-a56a-4542-91c7-35c08eaf3778")
 	)
-	(text "U8, U9 close to J2, before the series resistors"
+	(text "U8, U9 close to J2, before the series resistors\nNC pins tied to their IO: flow-through (TI 7.3.10)"
 		(exclude_from_sim yes)
-		(at 300.355 206.375 0)
+		(at 300.355 208.915 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8533,10 +8533,6 @@
 		(uuid "00ca7cb9-237e-462d-be99-68c45c218eb7")
 	)
 	(no_connect
-		(at 317.5 222.25)
-		(uuid "0682c59c-68cd-4d49-80fe-6069be32a294")
-	)
-	(no_connect
 		(at 195.58 190.5)
 		(uuid "0acd0c5e-1464-4322-8be6-d1d55e674416")
 	)
@@ -8555,10 +8551,6 @@
 	(no_connect
 		(at 195.58 132.08)
 		(uuid "1f9a116f-5311-49ad-97cd-1bb4c54e3cb8")
-	)
-	(no_connect
-		(at 368.3 217.17)
-		(uuid "21a0b7d2-6135-46c8-8ba6-0f5a430e96f4")
 	)
 	(no_connect
 		(at 195.58 139.7)
@@ -8585,16 +8577,8 @@
 		(uuid "4da0ce87-cbf8-4552-bab3-f7a6cc216dfa")
 	)
 	(no_connect
-		(at 317.5 234.95)
-		(uuid "4e2d075d-5943-4c9e-bc18-1cd4a89fbfc2")
-	)
-	(no_connect
 		(at 45.72 142.24)
 		(uuid "51efa01f-d819-4068-83b7-cafa108f39ed")
-	)
-	(no_connect
-		(at 317.5 229.87)
-		(uuid "5240ffd2-bfc4-455f-b50e-cc6ea580cb22")
 	)
 	(no_connect
 		(at 195.58 193.04)
@@ -8641,10 +8625,6 @@
 		(uuid "a1e46be6-eb43-4756-b704-50904090d278")
 	)
 	(no_connect
-		(at 368.3 222.25)
-		(uuid "a2fb3d81-b3ed-44d9-b137-5684b032246a")
-	)
-	(no_connect
 		(at 195.58 167.64)
 		(uuid "a2fe2bfe-a0e1-4b13-a6df-f33940f20b44")
 	)
@@ -8675,10 +8655,6 @@
 	(no_connect
 		(at 195.58 152.4)
 		(uuid "e4bece31-e535-4441-b991-5ffb66292d3e")
-	)
-	(no_connect
-		(at 317.5 217.17)
-		(uuid "e50ecdc2-ee7c-4bfd-86a0-cef5a85e3c8c")
 	)
 	(no_connect
 		(at 391.16 180.34)
@@ -32280,6 +32256,126 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 317.5 217.17) (xy 314.96 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a08286d-0392-41ca-bc3c-8b3eea85bd16")
+	)
+	(wire
+		(pts
+			(xy 314.96 217.17) (xy 314.96 214.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0a76d63-c088-455e-bc8c-401ea2be4b21")
+	)
+	(wire
+		(pts
+			(xy 317.5 222.25) (xy 314.96 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1431383b-1aa5-4005-a935-b1d7baafd77d")
+	)
+	(wire
+		(pts
+			(xy 314.96 222.25) (xy 314.96 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3a9cdc7-4c83-40c6-8cda-624bf9aa2ddf")
+	)
+	(wire
+		(pts
+			(xy 317.5 229.87) (xy 314.96 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed0a3a7d-67c4-4d63-af26-3d75a58b8939")
+	)
+	(wire
+		(pts
+			(xy 314.96 229.87) (xy 314.96 227.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9108aa57-a9d3-41bd-bf82-86cf43248272")
+	)
+	(wire
+		(pts
+			(xy 317.5 234.95) (xy 314.96 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3c15ff6-c24e-4fc4-be25-05107772b470")
+	)
+	(wire
+		(pts
+			(xy 314.96 234.95) (xy 314.96 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5f03d75-3ba4-48bc-8245-8e3237726d02")
+	)
+	(wire
+		(pts
+			(xy 368.3 217.17) (xy 365.76 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0c76b3f-c825-455e-8775-c23b1055be82")
+	)
+	(wire
+		(pts
+			(xy 365.76 217.17) (xy 365.76 214.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "212a50ee-ef7a-4548-b840-2786b14ff773")
+	)
+	(wire
+		(pts
+			(xy 368.3 222.25) (xy 365.76 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1649298-e6fa-4ab1-9b6a-2237695a1bf0")
+	)
+	(wire
+		(pts
+			(xy 365.76 222.25) (xy 365.76 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d48c2c6-0fb3-4c32-bbe4-eed56daac552")
 	)
 	(sheet_instances
 		(path "/"
