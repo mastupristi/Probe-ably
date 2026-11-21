@@ -16,3 +16,7 @@ _autosave-*
 # Python tools
 __pycache__/
 .pytest_cache/
+
+# Working notes of the author (status, decisions, findings, datasheets):
+# a separate private repository, not published
+/doc/dev/
