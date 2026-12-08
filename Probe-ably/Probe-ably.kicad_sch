@@ -15858,6 +15858,17 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "90"
+			(at 83.82 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "79a1367a-1c4f-45c6-b47b-6a5618431cab")
 		)
@@ -16656,6 +16667,17 @@
 			)
 		)
 		(property "MFR.Part #" "HX JN1.27-2x5 TP H4.9"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
 			(at 386.08 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23133,6 +23155,17 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 373.38 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "73b99c1c-07d4-41d2-b59d-324e159dc7cd")
 		)
@@ -23647,7 +23680,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_ThermalVias"
+		(property "Footprint" "Probe-ably:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_ThermalVias_0.3mm"
 			(at 114.3 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -26455,6 +26488,17 @@
 			)
 		)
 		(property "MFR.Part #" "TYPE-C 16PIN 2MD(073)"
+			(at 30.48 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Position Offset" "0,1.14"
 			(at 30.48 127 0)
 			(hide yes)
 			(show_name no)
