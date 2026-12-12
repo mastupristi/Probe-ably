@@ -4,7 +4,8 @@ F.Fab holds each part's body outline, pin-1 mark and reference; it is not
 manufactured. This script copies the KiCad project to a temporary folder, and
 there (never in the project) sizes and centres every F.Fab reference on its
 part (text fitted to the courtyard, vertical on tall parts, 0.35-1.2 mm),
-moves the F.Fab body outline of two-pad parts other than diodes off F.Fab,
+removes the fill of the copper pours (not the edge ring), so that the pads
+stay visible, moves the F.Fab body outline of two-pad parts other than diodes off F.Fab,
 because it would run through the text (their grey pads show the place; diodes
 and LEDs, transistors and ICs keep it, with the pin-1 or cathode mark), hides the values,
 and copies the schematic title block (title, revision, company, author) with the
@@ -50,6 +51,11 @@ def fit_refs(path, sch, date):
     tb.SetCompany(company)
     tb.SetDate(date)
     tb.SetComment(0, "References from F.Fab; values in the BOM. Bottom side: no parts.")
+    # A ground pour on F.Cu (two-layer board) would fill the whole drawing in grey
+    # and hide the pads: plot the pads and tracks only. The edge ring stays.
+    for zone in board.Zones():
+        if not zone.GetIsRuleArea() and not zone.GetZoneName().startswith("edge_ring"):
+            zone.UnFill()
     for fp in board.GetFootprints():
         fp.Value().SetVisible(False)
         fp.BuildCourtyardCaches()
