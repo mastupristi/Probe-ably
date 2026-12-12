@@ -6,3 +6,15 @@
 (rule "power_min_width"
   (condition "A.hasNetclass('POWER') && !A.intersectsCourtyard('*')")
   (constraint track_width (min 0.3mm)))
+
+# USB pair as a coplanar differential pair on 2 layers: 90 ohm needs
+# 0.2205 mm tracks, 0.127 mm between D+ and D-, 0.127 mm to the GND pour.
+(rule "usb_pair_to_gnd_pour"
+  (condition "A.Type == 'Track' && A.hasNetclass('USB') && B.Type == 'Zone'")
+  (constraint clearance (min 0.127mm)))
+
+# Keep soldered parts away from the panel break-off tabs (rule areas
+# named tab_*). Do-not-populate parts and test points (bare pads) are allowed.
+(rule "parts_off_tabs"
+  (condition "A.Type == 'Footprint' && A.intersectsArea('tab_*') && !A.Do_not_populate && A.Reference != 'TP*'")
+  (constraint disallow footprint))
