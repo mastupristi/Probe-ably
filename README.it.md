@@ -121,7 +121,9 @@ I file per JLCPCB sono in [`Probe-ably/production/`](Probe-ably/production/):
 - [`bom.csv`](Probe-ably/production/bom.csv): distinta base con i codici LCSC;
 - [`positions.csv`](Probe-ably/production/positions.csv): posizioni dei componenti per il montaggio (solo lato superiore).
 
-Quattro strati. JLCPCB monta tutti i componenti SMD, connettori compresi. **Il FT2232HL (U4) non è nella distinta:** è il componente più costoso, e si può comprare da un distributore e saldare a mano. Per farlo montare da JLCPCB, togliere l'opzione "Exclude from bill of materials" dal simbolo e rifare i file di produzione.
+Due strati, 1,6 mm, con lo stackup standard di JLCPCB (JLC0216A). Lo strato superiore e quello inferiore hanno una colata di massa. La coppia USB è una coppia complanare con la colata di massa dello strato superiore: piste da 0,2205 mm, 0,127 mm tra D+ e D− e 0,127 mm dalla colata. Il calcolatore di impedenza di JLCPCB dà 90 Ω per questi valori. La versione a quattro strati della scheda è nel branch `master`.
+
+JLCPCB monta tutti i componenti SMD, connettori compresi. **Il FT2232HL (U4) non è nella distinta:** è il componente più costoso, e si può comprare da un distributore e saldare a mano. Per farlo montare da JLCPCB, togliere l'opzione "Exclude from bill of materials" dal simbolo e rifare i file di produzione.
 
 ## Verifiche senza hardware
 

@@ -121,7 +121,9 @@ The files for JLCPCB are in [`Probe-ably/production/`](Probe-ably/production/):
 - [`bom.csv`](Probe-ably/production/bom.csv): bill of materials with the LCSC codes;
 - [`positions.csv`](Probe-ably/production/positions.csv): component positions for the assembly (top side only).
 
-Four layers. JLCPCB assembles all the SMD components, connectors included. **The FT2232HL (U4) is not in the BOM:** it is the most expensive part, and you can buy it from a distributor and solder it by hand. To get it assembled by JLCPCB, remove the "Exclude from bill of materials" option from the symbol and make the production files again.
+Two layers, 1.6 mm, with the standard JLCPCB stackup (JLC0216A). The top and the bottom layer have a ground pour. The USB pair is a coplanar pair with the top ground pour: 0.2205 mm tracks, 0.127 mm between D+ and D− and 0.127 mm to the pour. The JLCPCB impedance calculator gives 90 Ω for these values. The four-layer version of the board is on the `master` branch.
+
+JLCPCB assembles all the SMD components, connectors included. **The FT2232HL (U4) is not in the BOM:** it is the most expensive part, and you can buy it from a distributor and solder it by hand. To get it assembled by JLCPCB, remove the "Exclude from bill of materials" option from the symbol and make the production files again.
 
 ## Offline checks
 
